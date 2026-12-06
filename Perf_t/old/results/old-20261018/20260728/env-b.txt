@@ -1,0 +1,523 @@
+=== 2026-07-28 16:10:34
+== kernel
+6.8.0-139-generic
+== driver
+driver: ixgbe
+version: 6.8.0-139-generic
+firmware-version: 0x8000052f
+expansion-rom-version: 
+bus-info: 0000:01:00.0
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for enp1s0f0:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: on [fixed]
+	tx-checksum-sctp: on
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: on
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: on [fixed]
+tx-gre-segmentation: on
+tx-gre-csum-segmentation: on
+tx-ipxip4-segmentation: on
+tx-ipxip6-segmentation: on
+tx-udp_tnl-segmentation: on
+tx-udp_tnl-csum-segmentation: on
+tx-gso-partial: on
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: on
+tx-udp-segmentation: on
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off [fixed]
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off
+hw-tc-offload: off
+esp-hw-offload: on
+esp-tx-csum-hw-offload: on
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+Channel parameters for enp1s0f0:
+Pre-set maximums:
+RX:		n/a
+TX:		n/a
+Other:		1
+Combined:	8
+Current hardware settings:
+RX:		n/a
+TX:		n/a
+Other:		1
+Combined:	8
+== rings
+Ring parameters for enp1s0f0:
+Pre-set maximums:
+RX:			8192
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			8192
+TX push buff len:	n/a
+Current hardware settings:
+RX:			512
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			512
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp1s0f0: 1500
+enx00606e3005a6: 1500
+enp1s0f1: 1500
+== conntrack
+net.netfilter.nf_conntrack_buckets = 262144
+net.netfilter.nf_conntrack_max = 1048576
+net.netfilter.nf_conntrack_udp_timeout = 30
+net.netfilter.nf_conntrack_udp_timeout_stream = 120
+net.nf_conntrack_max = 1048576
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+164: percpu_array  name stats_map  flags 0x0
+	key 4B  value 120B  max_entries 1  memlock 1352B
+165: hash  name vip_map  flags 0x0
+	key 8B  value 4B  max_entries 1024  memlock 83712B
+166: hash  name backend_map  flags 0x0
+	key 12B  value 4B  max_entries 65536  memlock 5769024B
+167: array  name device_ip_map  flags 0x0
+	key 4B  value 12B  max_entries 1  memlock 400B
+168: lru_hash  name frag_cache_map  flags 0x0
+	key 12B  value 16B  max_entries 65536  memlock 6292672B
+169: hash  name awfd_map  flags 0x0
+	key 8B  value 1156B  max_entries 1024  memlock 1272576B
+170: lru_hash  name conn_map  flags 0x0
+	key 16B  value 4B  max_entries 65536  memlock 5768384B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+ab53cf9b6c20afed646dcbbc727dd005  /root/XDP-Firewall/xdp_lb.o
+== tools
+nginx: nginx: invalid option: "-"
+haproxy: HAProxy version 2.8.16-0ubuntu0.24.04.3 2026/06/19 - https://haproxy.org/
+ipvsadm: ipvsadm v1.31 2019/12/24 (compiled with popt and IPVS v1.2.1)
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables: iptables v1.8.10 (nf_tables)
+conntrack: conntrack v1.4.8 (conntrack-tools)
+mode: xdp -
+fragment=off
+pmtu=off
+algo=ecmp
+enp1s0f0         UP             192.168.100.100/32 192.168.100.20/24 fe80::6e92:bfff:fe61:674e/64 
+xdp:
+enp1s0f0(2) driver id 196
+daemon: หยุด
+xdp_aborted        0
+xdp_drop           0
+xdp_pass           102
+xdp_tx             0
+xdp_redirect       6
+conn_hit           5
+conn_new           1
+conn_race          0
+awfd_dispatched    0
+frag_hit           0
+frag_miss          0
+frag_store_failed  0
+fib_failed         0
+frag_needed        0
+icmp_sent          0
+=== 2026-07-28 16:13:58
+== kernel
+6.8.0-139-generic
+== driver
+driver: ixgbe
+version: 6.8.0-139-generic
+firmware-version: 0x8000052f
+expansion-rom-version: 
+bus-info: 0000:01:00.0
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for enp1s0f0:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: on [fixed]
+	tx-checksum-sctp: on
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: on
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: on [fixed]
+tx-gre-segmentation: on
+tx-gre-csum-segmentation: on
+tx-ipxip4-segmentation: on
+tx-ipxip6-segmentation: on
+tx-udp_tnl-segmentation: on
+tx-udp_tnl-csum-segmentation: on
+tx-gso-partial: on
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: on
+tx-udp-segmentation: on
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off [fixed]
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off
+hw-tc-offload: off
+esp-hw-offload: on
+esp-tx-csum-hw-offload: on
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+Channel parameters for enp1s0f0:
+Pre-set maximums:
+RX:		n/a
+TX:		n/a
+Other:		1
+Combined:	8
+Current hardware settings:
+RX:		n/a
+TX:		n/a
+Other:		1
+Combined:	8
+== rings
+Ring parameters for enp1s0f0:
+Pre-set maximums:
+RX:			8192
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			8192
+TX push buff len:	n/a
+Current hardware settings:
+RX:			512
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			512
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp1s0f0: 1500
+enx00606e3005a6: 1500
+enp1s0f1: 1500
+== conntrack
+net.netfilter.nf_conntrack_buckets = 262144
+net.netfilter.nf_conntrack_max = 1048576
+net.netfilter.nf_conntrack_udp_timeout = 30
+net.netfilter.nf_conntrack_udp_timeout_stream = 120
+net.nf_conntrack_max = 1048576
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+ab53cf9b6c20afed646dcbbc727dd005  /root/XDP-Firewall/xdp_lb.o
+== tools
+nginx: nginx: invalid option: "-"
+haproxy: HAProxy version 2.8.16-0ubuntu0.24.04.3 2026/06/19 - https://haproxy.org/
+ipvsadm: ipvsadm v1.31 2019/12/24 (compiled with popt and IPVS v1.2.1)
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables: iptables v1.8.10 (nf_tables)
+conntrack: conntrack v1.4.8 (conntrack-tools)
+mode: none -
+fragment=off
+pmtu=off
+algo=ecmp
+enp1s0f0         UP             192.168.100.100/32 192.168.100.20/24 fe80::6e92:bfff:fe61:674e/64 
+xdp:
+
+daemon: หยุด
+=== 2026-07-28 16:59:07
+== kernel
+6.8.0-139-generic
+== driver
+driver: ixgbe
+version: 6.8.0-139-generic
+firmware-version: 0x8000052f
+expansion-rom-version: 
+bus-info: 0000:01:00.0
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for enp1s0f0:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: on [fixed]
+	tx-checksum-sctp: on
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: on
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: on [fixed]
+tx-gre-segmentation: on
+tx-gre-csum-segmentation: on
+tx-ipxip4-segmentation: on
+tx-ipxip6-segmentation: on
+tx-udp_tnl-segmentation: on
+tx-udp_tnl-csum-segmentation: on
+tx-gso-partial: on
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: on
+tx-udp-segmentation: on
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off [fixed]
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off
+hw-tc-offload: off
+esp-hw-offload: on
+esp-tx-csum-hw-offload: on
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+Channel parameters for enp1s0f0:
+Pre-set maximums:
+RX:		n/a
+TX:		n/a
+Other:		1
+Combined:	8
+Current hardware settings:
+RX:		n/a
+TX:		n/a
+Other:		1
+Combined:	8
+== rings
+Ring parameters for enp1s0f0:
+Pre-set maximums:
+RX:			8192
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			8192
+TX push buff len:	n/a
+Current hardware settings:
+RX:			512
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			512
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp1s0f0: 1500
+enx00606e3005a6: 1500
+enp1s0f1: 1500
+== conntrack
+net.netfilter.nf_conntrack_buckets = 262144
+net.netfilter.nf_conntrack_max = 1048576
+net.netfilter.nf_conntrack_udp_timeout = 30
+net.netfilter.nf_conntrack_udp_timeout_stream = 120
+net.nf_conntrack_max = 1048576
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+185: percpu_array  name stats_map  flags 0x0
+	key 4B  value 120B  max_entries 1  memlock 1352B
+186: hash  name vip_map  flags 0x0
+	key 8B  value 4B  max_entries 1024  memlock 83712B
+187: hash  name backend_map  flags 0x0
+	key 12B  value 4B  max_entries 65536  memlock 5769024B
+188: array  name device_ip_map  flags 0x0
+	key 4B  value 12B  max_entries 1  memlock 400B
+189: lru_hash  name frag_cache_map  flags 0x0
+	key 12B  value 16B  max_entries 65536  memlock 6292672B
+190: hash  name awfd_map  flags 0x0
+	key 8B  value 1156B  max_entries 1024  memlock 1272576B
+191: lru_hash  name conn_map  flags 0x0
+	key 16B  value 4B  max_entries 65536  memlock 5768384B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+ab53cf9b6c20afed646dcbbc727dd005  /root/XDP-Firewall/xdp_lb.o
+== tools
+nginx: nginx: invalid option: "-"
+haproxy: HAProxy version 2.8.16-0ubuntu0.24.04.3 2026/06/19 - https://haproxy.org/
+ipvsadm: ipvsadm v1.31 2019/12/24 (compiled with popt and IPVS v1.2.1)
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables: iptables v1.8.10 (nf_tables)
+conntrack: conntrack v1.4.8 (conntrack-tools)
+mode: xdp -
+fragment=off
+pmtu=off
+algo=ecmp
+enp1s0f0         UP             192.168.100.100/32 192.168.100.20/24 fe80::6e92:bfff:fe61:674e/64 
+xdp:
+enp1s0f0(2) driver id 221
+daemon: หยุด
+xdp_aborted        0
+xdp_drop           0
+xdp_pass           82
+xdp_tx             0
+xdp_redirect       0
+conn_hit           0
+conn_new           0
+conn_race          0
+awfd_dispatched    0
+frag_hit           0
+frag_miss          0
+frag_store_failed  0
+fib_failed         0
+frag_needed        0
+icmp_sent          0

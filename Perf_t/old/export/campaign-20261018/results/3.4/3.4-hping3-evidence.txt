@@ -1,0 +1,81 @@
+# 3.4 หลักฐานจาก hping3 ต่อรอบ
+== 3.4-1470-r1
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  597729 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=597729 target_pps=50000 achieved_pps=29834
+== 3.4-1470-r2
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  580178 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=580178 target_pps=50000 achieved_pps=28937
+== 3.4-1470-r3
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  659293 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=659293 target_pps=50000 achieved_pps=32906
+== 3.4-1470-r4
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  562675 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=562675 target_pps=50000 achieved_pps=28069
+== 3.4-1470-r5
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  653012 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=653012 target_pps=50000 achieved_pps=32584
+== 3.4-1470-r6
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  674044 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=674044 target_pps=50000 achieved_pps=33636
+== 3.4-1470-r7
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  559814 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=559814 target_pps=50000 achieved_pps=27943
+== 3.4-1470-r8
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  668736 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=668736 target_pps=50000 achieved_pps=33353
+== 3.4-1470-r9
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  609060 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=609060 target_pps=50000 achieved_pps=30395
+== 3.4-1470-r10
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+  hping3:  571382 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=df1470 sent=571382 target_pps=50000 achieved_pps=28511
+== 3.4-1490-r1
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  565496 packets transmitted, 565468 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=565496 target_pps=50000 achieved_pps=27042
+== 3.4-1490-r2
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  743714 packets transmitted, 743704 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=743714 target_pps=50000 achieved_pps=35119
+== 3.4-1490-r3
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  576905 packets transmitted, 576841 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=576905 target_pps=50000 achieved_pps=27574
+== 3.4-1490-r4
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  565263 packets transmitted, 565222 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=565263 target_pps=50000 achieved_pps=27036
+== 3.4-1490-r5
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  561920 packets transmitted, 561880 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=561920 target_pps=50000 achieved_pps=26888
+== 3.4-1490-r6
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  574113 packets transmitted, 574053 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=574113 target_pps=50000 achieved_pps=27445
+== 3.4-1490-r7
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  618642 packets transmitted, 618606 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=618642 target_pps=50000 achieved_pps=29483
+== 3.4-1490-r8
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  652911 packets transmitted, 652863 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=652911 target_pps=50000 achieved_pps=31045
+== 3.4-1490-r9
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  744604 packets transmitted, 744581 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=744604 target_pps=50000 achieved_pps=35155
+== 3.4-1490-r10
+  command: timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1462 192.168.100.100
+  hping3:  562614 packets transmitted, 562585 packets received, 1% packet loss
+  traffic: tool=hping3 kind=df1490 sent=562614 target_pps=50000 achieved_pps=26914

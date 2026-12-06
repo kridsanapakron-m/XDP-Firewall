@@ -1,0 +1,18 @@
+ผลจาก results/20261018/2.3   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 4.3 s (median 4.4 s, n = 79)
+
+ข้อ 2  เวลาเลือก rule ต่อ packet (flow NEW)  xdp = ทั้งโปรแกรม (bpf_stats)  nft/ipt = ฟังก์ชันประเมิน rule (bpftrace)  d_ = เทียบ VIP 1
+  test  mode  vips  pattern    pps  sent_pps  lookup_ns  d_lookup_ns  lookup_calls_per_pkt  conn_new_ratio      loss_lb   n  cv%(lookup_ns)
+   2.3   ipt     1   spread  40000   40000±0     823±13            0             1.00±0.00               -  0.000±0.000  10             2.1
+   2.3   ipt     1     last  40000   40000±0     816±16            0             1.00±0.00               -  0.000±0.000  10             2.8
+   2.3   ipt    10   spread  40000   40000±0      824±5            2             1.00±0.00               -  0.000±0.000  10             0.9
+   2.3   ipt    10     last  40000   40000±0     847±10           31             1.00±0.00               -  0.000±0.000  10             1.7
+   2.3   ipt   100   spread  40000   40000±0     1035±4          213             1.00±0.00               -  0.000±0.000  10             0.6
+   2.3   ipt   100     last  40000   40000±0    1288±30          471             1.00±0.00               -  0.000±0.000  10             3.3
+   2.3   ipt  1000   spread  40000   40000±0    3660±12         2837             1.00±0.00               -  0.000±0.000  10             0.5
+   2.3   ipt  1000     last  40000   40000±0    7138±79         6322             1.00±0.00               -  0.000±0.000  10             1.5
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/2.3/runs.csv และ results/20261018/2.3/summary.csv

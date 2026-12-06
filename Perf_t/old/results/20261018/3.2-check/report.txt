@@ -1,0 +1,14 @@
+ผลจาก results/20261018/3.2-check   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 5.0 s (median 5.8 s, n = 5)
+
+ข้อ 3.2  ปิด/เปิด fragment handling กับ UDP 64 B ปกติ  cpu_cores = core ของ B ที่ใช้รวม (perf stat)
+  fragment      pps  sent_pps  cpu_cores  cpu_hot_pct  cpu_ns_per_pkt  loss_lb  n  cv%(cpu_cores)
+       off   100000     99999       0.20            5            2337    0.013  1               -
+       off  1000000    999997       0.45           11             462    0.001  1               -
+        on   100000     99999       0.19            5            2039    0.013  1               -
+        on  1000000    999997       0.44           12             479    0.001  1               -
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/3.2-check/runs.csv และ results/20261018/3.2-check/summary.csv

@@ -1,0 +1,7 @@
+ผลจาก results/20261018/1.6   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 14.1 s (median 14.8 s, n = 637)
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/1.6/runs.csv และ results/20261018/1.6/summary.csv

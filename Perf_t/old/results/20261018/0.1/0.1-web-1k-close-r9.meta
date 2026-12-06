@@ -1,0 +1,17 @@
+case=0.1-web-1k-close
+rep=9
+seq=63
+test=0.1
+scenario=equal
+workload=web-1k-close
+level=sat
+streams=16
+http_tool=wrk2
+conns=128
+http_threads=4
+keepalive_reqs=100
+http_duration=40
+b_mode=none
+t_start_ns=1785602687699619834
+gap_ms=2787
+t_end_ns=1785602727725721731

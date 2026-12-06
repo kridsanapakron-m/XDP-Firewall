@@ -1,0 +1,40 @@
+# command: via_vip elephant sat
+# iperf -c 192.168.100.100 -p 5001 -P 16 -t 40 -f m
+------------------------------------------------------------
+Client connecting to 192.168.100.100, TCP port 5001
+TCP window size: 85.0 KByte (default)
+------------------------------------------------------------
+[ 10] local 192.168.100.10 port 60456 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/540)
+[  1] local 192.168.100.10 port 60524 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/314)
+[  2] local 192.168.100.10 port 60440 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/665)
+[ 16] local 192.168.100.10 port 60510 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/332)
+[  4] local 192.168.100.10 port 60468 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/525)
+[  9] local 192.168.100.10 port 60420 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/732)
+[ 11] local 192.168.100.10 port 60474 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/504)
+[  6] local 192.168.100.10 port 60496 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/365)
+[  3] local 192.168.100.10 port 60482 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/574)
+[  7] local 192.168.100.10 port 60432 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/715)
+[  5] local 192.168.100.10 port 60484 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/561)
+[ 15] local 192.168.100.10 port 60538 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/278)
+[ 14] local 192.168.100.10 port 60502 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/333)
+[ 12] local 192.168.100.10 port 60480 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/581)
+[ 13] local 192.168.100.10 port 60492 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/561)
+[  8] local 192.168.100.10 port 60536 connected with 192.168.100.100 port 5001 (icwnd/mss/irtt=13/1428/279)
+[ ID] Interval       Transfer     Bandwidth
+[  1] 0.0000-40.0833 sec   275 MBytes  57.5 Mbits/sec
+[ 15] 0.0000-40.0783 sec   275 MBytes  57.5 Mbits/sec
+[  6] 0.0000-40.0992 sec   275 MBytes  57.5 Mbits/sec
+[ 11] 0.0000-40.1062 sec   275 MBytes  57.5 Mbits/sec
+[ 16] 0.0000-40.1107 sec   275 MBytes  57.5 Mbits/sec
+[  2] 0.0000-40.1059 sec   275 MBytes  57.5 Mbits/sec
+[  7] 0.0000-40.1104 sec   275 MBytes  57.5 Mbits/sec
+[ 13] 0.0000-40.1103 sec   275 MBytes  57.5 Mbits/sec
+[  8] 0.0000-40.1064 sec   275 MBytes  57.5 Mbits/sec
+[  3] 0.0000-40.1157 sec   275 MBytes  57.5 Mbits/sec
+[  4] 0.0000-40.1155 sec   275 MBytes  57.5 Mbits/sec
+[ 14] 0.0000-40.1057 sec   275 MBytes  57.5 Mbits/sec
+[  9] 0.0000-40.1158 sec   275 MBytes  57.5 Mbits/sec
+[  5] 0.0000-40.1059 sec   275 MBytes  57.5 Mbits/sec
+[ 12] 0.0000-40.1104 sec   275 MBytes  57.5 Mbits/sec
+[ 10] 0.0000-40.1106 sec   275 MBytes  57.5 Mbits/sec
+[SUM] 0.0000-40.0406 sec  4401 MBytes   922 Mbits/sec

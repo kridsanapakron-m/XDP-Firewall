@@ -1,0 +1,17 @@
+case=4.0-single-10
+rep=5
+seq=135
+test=4.0
+baseline=single
+quota_pct=10
+workload=web-1k
+level=sat
+http_tool=wrk2
+conns=128
+http_threads=4
+keepalive_reqs=100
+http_duration=40
+b_mode=none
+t_start_ns=1793437132736716854
+gap_ms=2697
+t_end_ns=1793437172776596141

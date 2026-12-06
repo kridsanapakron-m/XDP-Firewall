@@ -1,0 +1,16 @@
+case=3.0-none-est-100000
+rep=5
+seq=23
+test=3.0
+variant=none
+size=64
+pps=100000
+profile=est
+ports=4
+threads=3
+src_per_thread=125
+duration=20
+b_mode=none
+t_start_ns=1785622175580648301
+gap_ms=3336
+t_end_ns=1785622196763604474

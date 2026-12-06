@@ -1,0 +1,13 @@
+ผลจาก results/20261018/pilot4-xdp   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 4.4 s (median 4.4 s, n = 2)
+
+ข้อ 4.2  อัลกอริทึม  workload=web-1k
+  scenario  mode   algo  level   rate  req_s  omega    p50_ms    p99_ms   p999_ms  error_rate  balance  b1_util  b2_util  b3_util  b1_req_pct  b2_req_pct  b3_req_pct  b1_throttled_pct  b2_throttled_pct  b3_throttled_pct  conn_new  awfd_dispatched  n  cv%(p99_ms)
+    skewed   xdp   ecmp     90  50013  17038      -  15982.59  28393.47  30785.53       0.000     1.57     0.22     0.67     0.98       34.17       33.77       32.06              0.00             10.00             87.94      5365                0  1            -
+    skewed   xdp   wcmp     90  50013  43109      -   2963.45   6529.02   7127.04       0.000     1.57     0.97     0.88     0.00       81.13       18.87        0.00             37.85             37.11              0.00     10397            10397  1            -
+    skewed   xdp  awfd4     90  50013  35301      -   8220.67  17137.66  19152.90       0.000     1.10     0.69     0.75     0.84       65.46       21.97       12.58             20.98             49.23             71.23      9389             9217  1            -
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/pilot4-xdp/runs.csv และ results/20261018/pilot4-xdp/summary.csv

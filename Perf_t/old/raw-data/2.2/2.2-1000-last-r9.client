@@ -1,0 +1,41 @@
+# command: traced pktgen dst_mac=6c:92:bf:61:67:4e dst=10.100.3.232 dst_count=1 size=64 pps=40000 seconds=20 ports=64511
+  B$ setup_b_lb.sh lookup start
+pgset kpktgend_0: add_device eno1@0
+pgset eno1@0: count 400000
+pgset eno1@0: clone_skb 0
+pgset eno1@0: pkt_size 60
+pgset eno1@0: ratep 20000
+pgset eno1@0: dst_mac 6c:92:bf:61:67:4e
+pgset eno1@0: dst_min 10.100.3.232
+pgset eno1@0: dst_max 10.100.3.232
+pgset eno1@0: src_min 10.200.0.1
+pgset eno1@0: src_max 10.200.0.125
+pgset eno1@0: udp_dst_min 8080
+pgset eno1@0: udp_dst_max 8080
+pgset eno1@0: udp_src_min 1024
+pgset eno1@0: udp_src_max 65535
+pgset eno1@0: queue_map_min 0
+pgset eno1@0: queue_map_max 0
+pgset kpktgend_1: add_device eno1@1
+pgset eno1@1: count 400000
+pgset eno1@1: clone_skb 0
+pgset eno1@1: pkt_size 60
+pgset eno1@1: ratep 20000
+pgset eno1@1: dst_mac 6c:92:bf:61:67:4e
+pgset eno1@1: dst_min 10.100.3.232
+pgset eno1@1: dst_max 10.100.3.232
+pgset eno1@1: src_min 10.200.0.126
+pgset eno1@1: src_max 10.200.0.250
+pgset eno1@1: udp_dst_min 8080
+pgset eno1@1: udp_dst_max 8080
+pgset eno1@1: udp_src_min 1024
+pgset eno1@1: udp_src_max 65535
+pgset eno1@1: queue_map_min 1
+pgset eno1@1: queue_map_max 1
+pgset pgctrl: start
+Result: OK: 19999908(c395332+d19604576) usec, 400000 (60byte,0frags)
+  20000pps 9Mb/sec (9600000bps) errors: 0
+Result: OK: 19999909(c398586+d19601322) usec, 400000 (60byte,0frags)
+  20000pps 9Mb/sec (9600000bps) errors: 0
+traffic: tool=pktgen kind=whole sent=800000 target_pps=40000 achieved_pps=40000 tuples=16127750
+  B$ setup_b_lb.sh lookup stop

@@ -1,0 +1,17 @@
+case=0.1-web-mix
+rep=9
+seq=61
+test=0.1
+scenario=equal
+workload=web-mix
+level=sat
+streams=16
+http_tool=wrk2
+conns=128
+http_threads=4
+keepalive_reqs=100
+http_duration=40
+b_mode=none
+t_start_ns=1785602600689068014
+gap_ms=2797
+t_end_ns=1785602640725861510

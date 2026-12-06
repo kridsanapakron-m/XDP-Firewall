@@ -1,0 +1,16 @@
+case=0.3-oneslow-web-1k
+rep=8
+seq=31
+test=0.3
+scenario=oneslow
+workload=web-1k
+level=sat
+http_tool=wrk2
+conns=128
+http_threads=4
+keepalive_reqs=100
+http_duration=40
+b_mode=none
+t_start_ns=1792501019266438571
+gap_ms=3067
+t_end_ns=1792501059298341445

@@ -1,0 +1,574 @@
+=== 2026-11-02 06:47:04  tcase/4.0.sh
+2026-11-02 06:47:04 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+== conntrack
+net.netfilter.nf_conntrack_buckets = 262144
+net.netfilter.nf_conntrack_max = 262144
+net.netfilter.nf_conntrack_udp_timeout = 30
+net.netfilter.nf_conntrack_udp_timeout_stream = 120
+net.nf_conntrack_max = 262144
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -- DURATION="20"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 750000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -- TEST1_MODES="xdp ipvs nft ipt nginx haproxy"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- PMTU_PPS="50000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -x TEST4_LEVELS="50 60 70 80"
+declare -x TEST4_SAT_REPS="0"
+declare -A QUOTA=([1-0.5-0.5]="40% 20% 20%" [1-1-1]="40% 40% 40%" [unequal]="100% 50% 25%" [1-1-0.5]="40% 40% 20%" [1-0.5-0.25]="40% 20% 10%" [equal]="100% 100% 100%" [dynamic_after]="40% 40% 20%" )
+declare -- TEST4_SCENARIOS="1-1-1 1-1-0.5 1-0.5-0.5 1-0.5-0.25"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-11-02 06:47:19 C$ setup_c_server.sh mode direct
+2026-11-02 06:47:19 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 06:48:02 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 06:48:46 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 06:49:29 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 06:50:12 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 06:50:56 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 06:51:39 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 06:52:22 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 06:53:06 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 06:53:49 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 06:54:32 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 06:55:15 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 06:55:59 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 06:56:42 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 06:57:25 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 06:58:09 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 06:58:52 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 06:59:35 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:00:18 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:01:02 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:01:45 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:02:28 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:03:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:03:55 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:04:38 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:05:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:06:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:06:48 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:07:32 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:07:53 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:08:38 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:09:00 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:09:44 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:10:06 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:10:51 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:11:13 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:11:57 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:12:40 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 07:13:22 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 07:14:05 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:14:48 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:15:31 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:16:15 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:16:58 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:17:41 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:18:24 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:19:08 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:19:51 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:20:34 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:21:17 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:22:01 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:22:44 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:23:27 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:24:10 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:24:53 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:25:36 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:26:20 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:27:03 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:27:46 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:28:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:29:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:29:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:30:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:31:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:32:06 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:32:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:33:32 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:34:15 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:34:37 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:35:21 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:35:43 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:36:28 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:36:50 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:37:34 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:37:56 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:38:41 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:39:23 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 07:40:06 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 07:40:49 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:41:32 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:42:15 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:42:59 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 07:43:42 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:44:25 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:45:09 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:45:52 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:46:35 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:47:19 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:48:02 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:48:45 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 07:49:29 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:50:12 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:50:55 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:51:38 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:52:22 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:53:05 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:53:48 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:54:32 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 07:55:15 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:55:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:56:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:57:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:58:08 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:58:52 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 07:59:35 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:00:18 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:01:02 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:01:23 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:02:08 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:02:30 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:03:14 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:03:36 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:04:21 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:04:42 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:05:27 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:06:09 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 08:06:52 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 08:07:35 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:08:18 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:09:01 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:09:45 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:10:28 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:11:11 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:11:54 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:12:37 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:13:21 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:14:04 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:14:47 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:15:30 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:16:13 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:16:57 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:17:40 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:18:23 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:19:06 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:19:50 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:20:33 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:21:16 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:21:59 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:22:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:23:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:24:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:24:52 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:25:36 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:26:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:27:02 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:27:45 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:28:07 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:28:51 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:29:13 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:29:58 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:30:20 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:31:04 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:31:26 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:32:11 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:32:53 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 08:33:36 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 08:34:19 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:35:02 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:35:46 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:36:29 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:37:12 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:37:56 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:38:39 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:39:22 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:40:06 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:40:49 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:41:32 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:42:15 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:42:59 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:43:42 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:44:25 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:45:09 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:45:52 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:46:36 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:47:19 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:48:02 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 08:48:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:49:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:50:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:50:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:51:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:52:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:53:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:53:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 08:54:32 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:54:54 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:55:38 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:56:00 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:56:45 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:57:07 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:57:51 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:58:13 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 08:58:58 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 08:59:40 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 09:00:23 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 09:01:05 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:01:49 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:02:32 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:03:15 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:03:58 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:04:41 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:05:25 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:06:08 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:06:51 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:07:34 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:08:17 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:09:01 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:09:44 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:10:27 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:11:10 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:11:54 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:12:37 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:13:20 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:14:03 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:14:47 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:15:30 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:16:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:16:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:17:40 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:18:23 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:19:06 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:19:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:20:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:21:16 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:21:38 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:22:22 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:22:44 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:23:28 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:23:50 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:24:35 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:24:57 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:25:41 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:26:24 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 09:27:07 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 09:27:49 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:28:33 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:29:16 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:29:59 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:30:43 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:31:26 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:32:09 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:32:53 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:33:36 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:34:19 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:35:02 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:35:46 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:36:29 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:37:12 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:37:56 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:38:39 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:39:22 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:40:06 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:40:49 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:41:32 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 09:42:16 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:42:59 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:43:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:44:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:45:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:45:52 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:46:36 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:47:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 09:48:02 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:48:24 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:49:08 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:49:30 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:50:15 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:50:37 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:51:21 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:51:43 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:52:28 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:53:10 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 09:53:53 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 09:54:35 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:55:19 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:56:02 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:56:45 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 09:57:28 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:58:12 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:58:55 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 09:59:38 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:00:21 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:01:05 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:01:48 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:02:31 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:03:14 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:03:58 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:04:41 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:05:24 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:06:07 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:06:50 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:07:33 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:08:17 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:09:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:09:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:10:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:11:10 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:11:53 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:12:36 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:13:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:14:03 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:14:46 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:15:08 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:15:52 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:16:14 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:16:58 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:17:20 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:18:05 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:18:27 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:19:11 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:19:54 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 10:20:37 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 10:21:19 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:22:03 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:22:46 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:23:29 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:24:13 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:24:56 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:25:39 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:26:23 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:27:06 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:27:49 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:28:33 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:29:16 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:29:59 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:30:42 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:31:26 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:32:09 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:32:53 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:33:36 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:34:19 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:35:02 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:35:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:36:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:37:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:37:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:38:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:39:23 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:40:06 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:40:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 10:41:33 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:41:54 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:42:39 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:43:01 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:43:45 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:44:07 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:44:51 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:45:13 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:45:58 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:46:40 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 10:47:23 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 10:48:06 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:48:49 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:49:32 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:50:15 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 10:50:59 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:51:42 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:52:25 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:53:08 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:53:52 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:54:35 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:55:18 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:56:01 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 10:56:44 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:57:28 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:58:11 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:58:54 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 10:59:37 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 11:00:21 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 11:01:04 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 11:01:47 C$ setup_c_server.sh quota 40% 20% 20%
+2026-11-02 11:02:31 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 11:03:14 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 11:03:57 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 11:04:40 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 11:05:24 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 11:06:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 11:06:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 11:07:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 11:08:17 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 11:08:39 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 11:09:23 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 11:09:45 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 11:10:29 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 11:10:51 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 11:11:36 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 11:11:57 C$ setup_c_server.sh quota 40% 40% 20%
+2026-11-02 11:12:42 C$ setup_c_server.sh quota 40% 40% 40%
+2026-11-02 11:13:25 C$ setup_c_server.sh quota 20% 20% 20%
+2026-11-02 11:14:07 C$ setup_c_server.sh quota 10% 10% 10%
+2026-11-02 11:14:50 C$ setup_c_server.sh mode guarded
+2026-11-02 11:14:50 C$ setup_c_server.sh quota 100% 100% 100%
+2026-11-02 11:14:51 C$ setup_c_server.sh probe-drop 0
+2026-11-02 11:14:51 B$ setup_b_lb.sh mode xdp

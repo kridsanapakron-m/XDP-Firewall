@@ -1,0 +1,57 @@
+# command: direct3 elephant sat
+## backend 1
+# iperf -c 192.168.201.2 -p 5001 -P 5 -t 40 -f m
+------------------------------------------------------------
+Client connecting to 192.168.201.2, TCP port 5001
+TCP window size: 16.0 KByte (default)
+------------------------------------------------------------
+[  2] local 192.168.100.10 port 52868 connected with 192.168.201.2 port 5001 (icwnd/mss/irtt=13/1428/210)
+[  1] local 192.168.100.10 port 52860 connected with 192.168.201.2 port 5001 (icwnd/mss/irtt=13/1428/178)
+[  3] local 192.168.100.10 port 52882 connected with 192.168.201.2 port 5001 (icwnd/mss/irtt=13/1428/177)
+[  5] local 192.168.100.10 port 52898 connected with 192.168.201.2 port 5001 (icwnd/mss/irtt=13/1428/300)
+[  4] local 192.168.100.10 port 52876 connected with 192.168.201.2 port 5001 (icwnd/mss/irtt=13/1428/186)
+[ ID] Interval       Transfer     Bandwidth
+[  3] 0.0000-40.0847 sec   275 MBytes  57.6 Mbits/sec
+[  4] 0.0000-40.1005 sec   276 MBytes  57.6 Mbits/sec
+[  2] 0.0000-40.1171 sec   276 MBytes  57.6 Mbits/sec
+[  1] 0.0000-40.1171 sec   276 MBytes  57.6 Mbits/sec
+[  5] 0.0000-40.1171 sec   276 MBytes  57.7 Mbits/sec
+[SUM] 0.0000-40.0500 sec  1378 MBytes   289 Mbits/sec
+## backend 2
+# iperf -c 192.168.202.2 -p 5001 -P 5 -t 40 -f m
+------------------------------------------------------------
+Client connecting to 192.168.202.2, TCP port 5001
+TCP window size: 16.0 KByte (default)
+------------------------------------------------------------
+[  3] local 192.168.100.10 port 45638 connected with 192.168.202.2 port 5001 (icwnd/mss/irtt=13/1428/207)
+[  5] local 192.168.100.10 port 45664 connected with 192.168.202.2 port 5001 (icwnd/mss/irtt=13/1428/158)
+[  4] local 192.168.100.10 port 45652 connected with 192.168.202.2 port 5001 (icwnd/mss/irtt=13/1428/185)
+[  2] local 192.168.100.10 port 45680 connected with 192.168.202.2 port 5001 (icwnd/mss/irtt=13/1428/166)
+[  1] local 192.168.100.10 port 45686 connected with 192.168.202.2 port 5001 (icwnd/mss/irtt=13/1428/141)
+[ ID] Interval       Transfer     Bandwidth
+[  2] 0.0000-40.0849 sec   275 MBytes  57.6 Mbits/sec
+[  1] 0.0000-40.1023 sec   275 MBytes  57.6 Mbits/sec
+[  5] 0.0000-40.1020 sec   276 MBytes  57.6 Mbits/sec
+[  4] 0.0000-40.1022 sec   276 MBytes  57.6 Mbits/sec
+[  3] 0.0000-40.1015 sec   276 MBytes  57.6 Mbits/sec
+[SUM] 0.0000-40.0292 sec  1377 MBytes   289 Mbits/sec
+## backend 3
+# iperf -c 192.168.203.2 -p 5001 -P 6 -t 40 -f m
+------------------------------------------------------------
+Client connecting to 192.168.203.2, TCP port 5001
+TCP window size: 85.0 KByte (default)
+------------------------------------------------------------
+[  2] local 192.168.100.10 port 51996 connected with 192.168.203.2 port 5001 (icwnd/mss/irtt=13/1428/148)
+[  4] local 192.168.100.10 port 52022 connected with 192.168.203.2 port 5001 (icwnd/mss/irtt=13/1428/102)
+[  3] local 192.168.100.10 port 52052 connected with 192.168.203.2 port 5001 (icwnd/mss/irtt=13/1428/152)
+[  1] local 192.168.100.10 port 52008 connected with 192.168.203.2 port 5001 (icwnd/mss/irtt=13/1428/245)
+[  6] local 192.168.100.10 port 52056 connected with 192.168.203.2 port 5001 (icwnd/mss/irtt=13/1428/112)
+[  5] local 192.168.100.10 port 52036 connected with 192.168.203.2 port 5001 (icwnd/mss/irtt=13/1428/159)
+[ ID] Interval       Transfer     Bandwidth
+[  4] 0.0000-40.0923 sec   275 MBytes  57.6 Mbits/sec
+[  2] 0.0000-40.1078 sec   276 MBytes  57.6 Mbits/sec
+[  1] 0.0000-40.1092 sec   276 MBytes  57.6 Mbits/sec
+[  3] 0.0000-40.1085 sec   276 MBytes  57.6 Mbits/sec
+[  5] 0.0000-40.1092 sec   275 MBytes  57.6 Mbits/sec
+[  6] 0.0000-40.1093 sec   276 MBytes  57.7 Mbits/sec
+[SUM] 0.0000-40.0339 sec  1653 MBytes   346 Mbits/sec

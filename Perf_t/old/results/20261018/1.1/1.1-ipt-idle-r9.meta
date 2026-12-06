@@ -1,0 +1,14 @@
+case=1.1-ipt-idle
+rep=9
+seq=398
+kind=idle
+test=1.1
+mode=ipt
+b_mode=ipt
+b_vips=-
+b_bpf_stats=0
+b_conntrack=1
+b_ipvs_conn=0
+t_start_ns=1785696058339926736
+gap_ms=4657
+t_end_ns=1785696068348385881

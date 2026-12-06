@@ -1,0 +1,8 @@
+2026-10-25 11:21:32 == rerun15: neighbor ของ C บน B = PERMANENT
+2026-10-25 11:21:32 == rerun15: ย้ายรอบเดิม: 39 ไฟล์
+2026-10-25 11:25:26 == rerun15: neighbor หลังรัน: 192.168.100.30 dev enp1s0f0 lladdr a4:bb:6d:43:6a:a8 PERMANENT 
+2026-10-25 11:25:26 == rerun15: การ์ด: enp1s0f0         UP           
+2026-10-25 11:25:26 == rerun15: r1 achieved_pps=999998
+2026-10-25 11:25:26 == rerun15: r2 achieved_pps=999998
+2026-10-25 11:25:26 == rerun15: r3 achieved_pps=999998
+2026-10-25 11:25:26 == rerun15: exit=0

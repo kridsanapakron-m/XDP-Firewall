@@ -1,0 +1,8 @@
+# command: raw df1470 50000 20
+# timeout -s INT -k 5 20 hping3 -q -i u20 --udp -p 8080 -y -d 1442 192.168.100.100
+
+--- 192.168.100.100 hping statistic ---
+562675 packets transmitted, 0 packets received, 100% packet loss
+round-trip min/avg/max = 0.0/0.0/0.0 ms
+HPING 192.168.100.100 (eno1 192.168.100.100): udp mode set, 28 headers + 1442 data bytes
+traffic: tool=hping3 kind=df1470 sent=562675 target_pps=50000 achieved_pps=28069

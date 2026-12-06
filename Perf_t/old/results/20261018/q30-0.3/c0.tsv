@@ -1,0 +1,5 @@
+scenario	workload	C0	link_bound	b1_thr	b2_thr	b3_thr
+balanced	web-1k	54341	0	18303	18638	17399
+dynamic_after	web-1k	42256	0	17836	18482	5937
+oneslow	web-1k	54145	0	24070	24072	6003
+skewed	web-1k	55571	0	37274	12039	6259

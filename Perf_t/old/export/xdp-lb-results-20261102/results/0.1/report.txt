@@ -1,0 +1,25 @@
+ผลจาก results/20261018/0.1   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 2.9 s (median 3.0 s, n = 69)
+
+ข้อ 0  C0: ยิงตรง backend 3 ตัวพร้อมกันแบบ sat
+  scenario      workload       thr   mbps     b1_thr     b2_thr     b3_thr    b1_util    b2_util    b3_util    c_cores     a_cores   error_rate   n  cv%(thr)
+     equal        web-1k  83700±29  862±0  27993±170  27763±158   27944±81  0.48±0.00  0.49±0.00  0.48±0.00  2.18±0.04   1.39±0.01  0.000±0.000  10       0.0
+     equal       web-10k  10822±21  910±2    3604±17    3600±18    3618±21  0.08±0.00  0.08±0.00  0.08±0.00  0.53±0.01   0.47±0.01  0.000±0.000  10       0.3
+     equal      web-100k    1134±0  933±0      378±3      380±2      376±3  0.01±0.00  0.01±0.00  0.01±0.00  0.18±0.00   0.69±0.03  0.000±0.000  10       0.0
+     equal        web-1m     110±0  934±0       37±0       36±0       37±0  0.00±0.00  0.00±0.00  0.00±0.00  0.25±0.00  0.41±0.07!  0.202±0.078  10       0.3
+     equal       web-mix    5135±1  927±0     1714±8    1715±13    1706±11  0.05±0.00  0.05±0.00  0.05±0.00  0.45±0.01   0.68±0.03  0.002±0.001  10       0.0
+     equal      elephant     925±0  925±0      289±0      289±0      347±0  0.03±0.00  0.03±0.00  0.03±0.00  0.17±0.00   0.38±0.01            -  10       0.0
+     equal  web-1k-close  83703±23  862±0  27919±131   27840±82  27944±111  0.48±0.00  0.49±0.00  0.48±0.00  2.18±0.05   1.40±0.01  0.000±0.000  10       0.0
+  แถว sat = closed-loop ยิงเร็วสุดเท่าที่ระบบตอบทัน อ่านได้เฉพาะ throughput และ CPU  latency ไม่แสดง ("-") เพราะ latency ≈ connection ÷ throughput (Little's law) และ wrk2 วัดเทียบตารางเวลาที่ตามไม่ทัน
+  C0 equal elephant: 925 Mbit/s  goodput 925 Mbit/s  link-bound: แยกอัลกอริทึมไม่ได้
+  C0 equal web-100k: 1134 req/s  goodput 933 Mbit/s  link-bound: แยกอัลกอริทึมไม่ได้
+  C0 equal web-10k: 10822 req/s  goodput 910 Mbit/s  link-bound: แยกอัลกอริทึมไม่ได้
+  C0 equal web-1k: 83700 req/s  goodput 862 Mbit/s  link-bound: แยกอัลกอริทึมไม่ได้
+  C0 equal web-1k-close: 83703 req/s  goodput 862 Mbit/s  link-bound: แยกอัลกอริทึมไม่ได้
+  C0 equal web-1m: 110 req/s  goodput 934 Mbit/s  link-bound: แยกอัลกอริทึมไม่ได้
+  C0 equal web-mix: 5135 req/s  goodput 927 Mbit/s  link-bound: แยกอัลกอริทึมไม่ได้
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/0.1/runs.csv และ results/20261018/0.1/summary.csv

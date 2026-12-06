@@ -1,0 +1,15 @@
+case=1.1-nft-idle
+rep=10
+seq=660
+kind=idle
+test=1.1
+mode=nft
+b_algo=ecmp
+b_mode=nft
+b_vips=-
+b_bpf_stats=0
+b_conntrack=1
+b_ipvs_conn=0
+t_start_ns=1792811928673697138
+gap_ms=4679
+t_end_ns=1792811938681689815

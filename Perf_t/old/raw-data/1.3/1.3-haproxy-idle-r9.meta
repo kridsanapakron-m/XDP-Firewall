@@ -1,0 +1,15 @@
+case=1.3-haproxy-idle
+rep=9
+seq=117
+kind=idle
+test=1.3
+mode=haproxy
+b_algo=ecmp
+b_mode=haproxy
+b_vips=-
+b_bpf_stats=0
+b_conntrack=0
+b_ipvs_conn=0
+t_start_ns=1792889552176847758
+gap_ms=4263
+t_end_ns=1792889562184456683

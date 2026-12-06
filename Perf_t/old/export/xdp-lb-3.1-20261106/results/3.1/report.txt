@@ -1,0 +1,17 @@
+ผลจาก raw-data/3.1   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+
+ข้อ 3.0-3.1  ต้นทุนทีละขั้น (bpf_stats เปิด)
+  test   variant  profile     pps  sent_pps  xdp_ns  ns_per_fwd_pkt    lb_cores      loss_lb     loss_e2e  conn_new_ratio   n  cv%(xdp_ns)
+   3.1  xdp-hash      est  500000  499996±5  266±10          71±58!  0.03±0.03!  0.001±0.000  0.055±0.004               -  10          5.0
+   3.1  xdp-hash      est  100000   99999±1   291±3          56±16!  0.01±0.00!  0.004±0.000  0.000±0.000               -  10          1.4
+   3.1  xdp-hash      new  500000  499998±0   261±6          41±25!  0.02±0.01!  0.001±0.000  0.042±0.012               -  10          3.2
+   3.1  xdp-hash      new  100000   99999±1   291±4          73±40!  0.01±0.00!  0.004±0.000  0.000±0.000               -  10          1.7
+   3.1  xdp-awfd      est  500000  499998±0   258±2          80±50!  0.04±0.02!  0.002±0.000  0.050±0.011     0.000±0.000  10          1.1
+   3.1  xdp-awfd      est  100000   99999±0   290±3          77±41!  0.01±0.00!  0.010±0.000  0.000±0.000     0.001±0.000  10          1.3
+   3.1  xdp-awfd      new  500000  499998±0   566±3          77±20!  0.04±0.01!  0.002±0.000  0.042±0.015     1.000±0.000  10          0.7
+   3.1  xdp-awfd      new  100000   99999±1   627±5         144±69!  0.01±0.01!  0.010±0.000  0.000±0.000     1.000±0.000  10          1.2
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ   b<i>_conn_pct = สัดส่วน connection ที่ LB ส่งไป backend i (accepts)  ทั้งสองจาก nginx stub_status   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน raw-data/3.1/runs.csv และ raw-data/3.1/summary.csv

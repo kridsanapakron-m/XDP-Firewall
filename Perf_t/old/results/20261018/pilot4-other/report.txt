@@ -1,0 +1,16 @@
+ผลจาก results/20261018/pilot4-other   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 4.3 s (median 4.3 s, n = 5)
+
+ข้อ 4.2  อัลกอริทึม  workload=web-1k
+  scenario     mode        algo  level   rate  req_s  omega    p50_ms    p99_ms   p999_ms  error_rate  balance  b1_util  b2_util  b3_util  b1_req_pct  b2_req_pct  b3_req_pct  b1_throttled_pct  b2_throttled_pct  b3_throttled_pct  conn_new  awfd_dispatched  n  cv%(p99_ms)
+    skewed     ipvs          rr     90  50013  16700      -  16105.47  27705.34  29212.67       0.000     1.58     0.22     0.66     0.98       33.90       33.40       32.70              0.00              1.65             87.88         -                -  1            -
+    skewed     ipvs         wlc     90  50013  49597      -      4.74    220.29    404.22       0.000     1.00     0.96     0.97     0.97       68.45       21.78        9.78             34.43             75.71             81.66         -                -  1            -
+    skewed      nft          rr     90  50013  18457      -  15212.54  27230.21  29065.22       0.000     1.57     0.21     0.67     0.98       33.61       33.62       32.77              0.00              1.44             87.87         -                -  1            -
+    skewed      ipt          rr     90  50013  18561      -  15310.85  27115.52  28606.46       0.000     1.58     0.21     0.66     0.97       33.61       33.62       32.77              0.00              1.51             87.37         -                -  1            -
+    skewed    nginx  least_conn     90  50013  49741      -     26.66    792.06   1463.30       0.000     1.00     0.98     0.98     0.98       69.20       21.86        8.93             37.35             77.53             79.05         -                -  1            -
+    skewed  haproxy   leastconn     90  50013  49448      -     60.48   2006.02   2684.93       0.000     1.00     0.97     0.97     0.97       69.48       21.75        8.77             37.27             76.76             75.83         -                -  1            -
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/pilot4-other/runs.csv และ results/20261018/pilot4-other/summary.csv

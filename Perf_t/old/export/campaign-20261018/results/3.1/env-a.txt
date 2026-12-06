@@ -1,0 +1,305 @@
+=== 2026-08-01 22:20:01  tcase/3.1.sh
+2026-08-01 22:20:01 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -- DURATION="20"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -- TEST1_MODES="xdp ipvs nft ipt nginx haproxy"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- ALGOS="ecmp wcmp lcf awfd2 awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -- TEST5_LEVEL="90"
+declare -- TEST5_OFAT="auto"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-08-01 22:20:03 C$ setup_c_server.sh mode guarded
+2026-08-01 22:20:04 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:20:04 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 22:20:05 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:21:59 C$ setup_c_server.sh mode guarded
+2026-08-01 22:21:59 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:21:59 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:22:00 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:23:53 C$ setup_c_server.sh mode guarded
+2026-08-01 22:23:54 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:23:54 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:23:54 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:25:48 C$ setup_c_server.sh mode guarded
+2026-08-01 22:25:48 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:25:49 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 22:25:49 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:27:43 C$ setup_c_server.sh mode guarded
+2026-08-01 22:27:43 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:27:43 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:27:44 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:29:38 C$ setup_c_server.sh mode guarded
+2026-08-01 22:29:38 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:29:38 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:29:39 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:31:32 C$ setup_c_server.sh mode guarded
+2026-08-01 22:31:32 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:31:33 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 22:31:33 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:33:27 C$ setup_c_server.sh mode guarded
+2026-08-01 22:33:27 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:33:27 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:33:28 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:35:21 C$ setup_c_server.sh mode guarded
+2026-08-01 22:35:22 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:35:22 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:35:22 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:37:16 C$ setup_c_server.sh mode guarded
+2026-08-01 22:37:16 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:37:16 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 22:37:17 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:39:11 C$ setup_c_server.sh mode guarded
+2026-08-01 22:39:11 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:39:11 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:39:12 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:41:05 C$ setup_c_server.sh mode guarded
+2026-08-01 22:41:06 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:41:06 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:41:06 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:43:00 C$ setup_c_server.sh mode guarded
+2026-08-01 22:43:00 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:43:00 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 22:43:01 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:44:54 C$ setup_c_server.sh mode guarded
+2026-08-01 22:44:55 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:44:55 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:44:55 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:46:49 C$ setup_c_server.sh mode guarded
+2026-08-01 22:46:49 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:46:50 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:46:50 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:48:44 C$ setup_c_server.sh mode guarded
+2026-08-01 22:48:44 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:48:44 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 22:48:45 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:50:38 C$ setup_c_server.sh mode guarded
+2026-08-01 22:50:39 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:50:39 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:50:39 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:52:33 C$ setup_c_server.sh mode guarded
+2026-08-01 22:52:33 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:52:34 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:52:34 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:54:28 C$ setup_c_server.sh mode guarded
+2026-08-01 22:54:28 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:54:28 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 22:54:29 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:56:22 C$ setup_c_server.sh mode guarded
+2026-08-01 22:56:23 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:56:23 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:56:23 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 22:58:17 C$ setup_c_server.sh mode guarded
+2026-08-01 22:58:17 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 22:58:18 B$ setup_b_lb.sh mode xdp
+2026-08-01 22:58:18 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:00:12 C$ setup_c_server.sh mode guarded
+2026-08-01 23:00:12 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:00:12 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 23:00:13 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:02:06 C$ setup_c_server.sh mode guarded
+2026-08-01 23:02:07 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:02:07 B$ setup_b_lb.sh mode xdp
+2026-08-01 23:02:07 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:04:01 C$ setup_c_server.sh mode guarded
+2026-08-01 23:04:01 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:04:02 B$ setup_b_lb.sh mode xdp
+2026-08-01 23:04:02 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:05:56 C$ setup_c_server.sh mode guarded
+2026-08-01 23:05:56 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:05:56 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 23:05:57 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:07:50 C$ setup_c_server.sh mode guarded
+2026-08-01 23:07:51 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:07:51 B$ setup_b_lb.sh mode xdp
+2026-08-01 23:07:51 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:09:45 C$ setup_c_server.sh mode guarded
+2026-08-01 23:09:45 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:09:46 B$ setup_b_lb.sh mode xdp
+2026-08-01 23:09:46 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:11:40 C$ setup_c_server.sh mode guarded
+2026-08-01 23:11:40 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:11:40 B$ setup_b_lb.sh mode xdp-hash
+2026-08-01 23:11:41 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:13:34 C$ setup_c_server.sh mode guarded
+2026-08-01 23:13:35 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:13:35 B$ setup_b_lb.sh mode xdp
+2026-08-01 23:13:36 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:15:29 C$ setup_c_server.sh mode guarded
+2026-08-01 23:15:30 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:15:30 B$ setup_b_lb.sh mode xdp
+2026-08-01 23:15:30 B$ setup_b_lb.sh bpf-stats on
+2026-08-01 23:17:24 B$ setup_b_lb.sh bpf-stats off
+2026-08-01 23:17:24 C$ setup_c_server.sh mode guarded
+2026-08-01 23:17:24 C$ setup_c_server.sh quota 100% 100% 100%
+2026-08-01 23:17:24 C$ setup_c_server.sh probe-drop 0
+2026-08-01 23:17:25 B$ setup_b_lb.sh mode xdp

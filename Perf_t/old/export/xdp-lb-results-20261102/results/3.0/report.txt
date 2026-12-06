@@ -1,0 +1,14 @@
+ผลจาก results/20261018/3.0   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 3.2 s (median 3.3 s, n = 49)
+
+ข้อ 3.0-3.2  ต้นทุนทีละขั้น (bpf_stats เปิด)
+  test  variant  profile     pps  sent_pps  xdp_ns  ns_per_fwd_pkt  lb_cores  loss_lb     loss_e2e  conn_new_ratio   n  cv%(xdp_ns)
+   3.0     none      est  500000  499998±0       -               -         -        -  0.608±0.017               -  10            -
+   3.0     none      est  100000   99999±0       -               -         -        -  0.003±0.004               -  10            -
+   3.0     none      new  500000  499995±8       -               -         -        -  0.618±0.123               -  10            -
+   3.0     none      new  100000   99999±0       -               -         -        -  0.001±0.001               -  10            -
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/3.0/runs.csv และ results/20261018/3.0/summary.csv

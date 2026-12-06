@@ -1,0 +1,10 @@
+case=3.0-none-idle
+rep=7
+seq=31
+kind=idle
+test=3.0
+variant=none
+b_mode=none
+t_start_ns=1785622359709019573
+gap_ms=2997
+t_end_ns=1785622369716278079

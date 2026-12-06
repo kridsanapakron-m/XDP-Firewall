@@ -1,0 +1,251 @@
+# 3.3 run 3 หลักฐานจาก hping3: บรรทัดสรุปที่ hping3 พิมพ์เอง (packets transmitted = datagram ที่ส่ง) ต่อรอบ
+== 3.3-10-r1
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  84350 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=84350 target_pps=5000 achieved_pps=4212
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r2
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  84552 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=84552 target_pps=5000 achieved_pps=4222
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r3
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  86898 packets transmitted, 1 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=86898 target_pps=5000 achieved_pps=4338
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r4
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  85354 packets transmitted, 1 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=85354 target_pps=5000 achieved_pps=4263
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r5
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  92162 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=92162 target_pps=5000 achieved_pps=4603
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r6
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  84557 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=84557 target_pps=5000 achieved_pps=4222
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r7
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  84365 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=84365 target_pps=5000 achieved_pps=4211
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r8
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  84489 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=84489 target_pps=5000 achieved_pps=4220
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r9
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  86796 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=86796 target_pps=5000 achieved_pps=4327
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-10-r10
+  command: timeout -s INT -k 5 20 hping3 -q -i u200 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  84483 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=84483 target_pps=5000 achieved_pps=4218
+  traffic: tool=pktgen kind=whole sent=1800000 target_pps=90000 achieved_pps=90000 tuples=1000
+== 3.3-20-r1
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  180424 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=180424 target_pps=10000 achieved_pps=9010
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-20-r2
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  182719 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=182719 target_pps=10000 achieved_pps=9124
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-20-r3
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  182708 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=182708 target_pps=10000 achieved_pps=9127
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-20-r4
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  182375 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=182375 target_pps=10000 achieved_pps=9106
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-20-r5
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  181914 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=181914 target_pps=10000 achieved_pps=9083
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-20-r6
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  182047 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=182047 target_pps=10000 achieved_pps=9089
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-20-r7
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  182085 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=182085 target_pps=10000 achieved_pps=9092
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-20-r8
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  182254 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=182254 target_pps=10000 achieved_pps=9101
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-20-r9
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  180409 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=180409 target_pps=10000 achieved_pps=9009
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=79999 tuples=1000
+== 3.3-20-r10
+  command: timeout -s INT -k 5 20 hping3 -q -i u100 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  182707 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=182707 target_pps=10000 achieved_pps=9125
+  traffic: tool=pktgen kind=whole sent=1600000 target_pps=80000 achieved_pps=80000 tuples=1000
+== 3.3-50-r1
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  397296 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=397296 target_pps=25000 achieved_pps=19838
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r2
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  395581 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=395581 target_pps=25000 achieved_pps=19753
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r3
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  372025 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=372025 target_pps=25000 achieved_pps=18576
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r4
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  405033 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=405033 target_pps=25000 achieved_pps=20229
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r5
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  401093 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=401093 target_pps=25000 achieved_pps=20030
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r6
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  405556 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=405556 target_pps=25000 achieved_pps=20252
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r7
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  403806 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=403806 target_pps=25000 achieved_pps=20157
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r8
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  405740 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=405740 target_pps=25000 achieved_pps=20267
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r9
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  399101 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=399101 target_pps=25000 achieved_pps=19933
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-50-r10
+  command: timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  397804 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=397804 target_pps=25000 achieved_pps=19864
+  traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000
+== 3.3-70-r1
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  534838 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=534838 target_pps=35000 achieved_pps=26711
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r2
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  530353 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=530353 target_pps=35000 achieved_pps=26487
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r3
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  530818 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=530818 target_pps=35000 achieved_pps=26505
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r4
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  522974 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=522974 target_pps=35000 achieved_pps=26115
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r5
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  527995 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=527995 target_pps=35000 achieved_pps=26367
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r6
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  534215 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=534215 target_pps=35000 achieved_pps=26679
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r7
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  535054 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=535054 target_pps=35000 achieved_pps=26717
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r8
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  536721 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=536721 target_pps=35000 achieved_pps=26803
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r9
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  513129 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=513129 target_pps=35000 achieved_pps=25623
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-70-r10
+  command: timeout -s INT -k 5 20 hping3 -q -i u28 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  535936 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=535936 target_pps=35000 achieved_pps=26764
+  traffic: tool=pktgen kind=whole sent=600000 target_pps=30000 achieved_pps=30000 tuples=1000
+== 3.3-90-r1
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  641238 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=641238 target_pps=45000 achieved_pps=32025
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r2
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  544137 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=544137 target_pps=45000 achieved_pps=27170
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r3
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  503448 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=503448 target_pps=45000 achieved_pps=25122
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r4
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  641130 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=641130 target_pps=45000 achieved_pps=32023
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r5
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  639986 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=639986 target_pps=45000 achieved_pps=31960
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r6
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  640686 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=640686 target_pps=45000 achieved_pps=31998
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r7
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  512641 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=512641 target_pps=45000 achieved_pps=25598
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r8
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  644934 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=644934 target_pps=45000 achieved_pps=32200
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r9
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  550355 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=550355 target_pps=45000 achieved_pps=27462
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000
+== 3.3-90-r10
+  command: timeout -s INT -k 5 20 hping3 -q -i u22 --udp -p 8081 -d 900 -m 504 192.168.100.100
+  hping3:  641421 packets transmitted, 0 packets received, 100% packet loss
+  traffic: tool=hping3 kind=frag sent=641421 target_pps=45000 achieved_pps=32035
+  traffic: tool=pktgen kind=whole sent=200000 target_pps=10000 achieved_pps=10000 tuples=1000

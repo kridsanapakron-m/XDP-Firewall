@@ -1,0 +1,906 @@
+=== 2026-11-02 15:38:59  tcase/4.5.sh
+2026-11-02 15:38:59 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+== conntrack
+net.netfilter.nf_conntrack_buckets = 262144
+net.netfilter.nf_conntrack_max = 262144
+net.netfilter.nf_conntrack_udp_timeout = 30
+net.netfilter.nf_conntrack_udp_timeout_stream = 120
+net.nf_conntrack_max = 262144
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -- DURATION="20"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 750000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -- TEST1_MODES="xdp ipvs nft ipt nginx haproxy"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- PMTU_PPS="50000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -x TEST4_LEVELS="50 60 70 80"
+declare -x TEST4_SAT_REPS="0"
+declare -A QUOTA=([1-0.5-0.5]="40% 20% 20%" [1-1-1]="40% 40% 40%" [unequal]="100% 50% 25%" [1-1-0.5]="40% 40% 20%" [1-0.5-0.25]="40% 20% 10%" [equal]="100% 100% 100%" [dynamic_after]="40% 40% 20%" )
+declare -- TEST4_SCENARIOS="1-1-1 1-1-0.5 1-0.5-0.5 1-0.5-0.25"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-11-02 15:39:06 B$ setup_b_lb.sh mode xdp
+2026-11-02 15:39:06 C$ setup_c_server.sh mode guarded
+2026-11-02 15:39:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:39:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:40:34 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:41:18 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:42:02 B$ setup_b_lb.sh mode xdp
+2026-11-02 15:42:02 C$ setup_c_server.sh mode guarded
+2026-11-02 15:42:02 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:42:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:43:30 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:44:14 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:44:57 B$ setup_b_lb.sh mode xdp
+2026-11-02 15:44:58 C$ setup_c_server.sh mode guarded
+2026-11-02 15:44:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:45:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:46:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:47:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:47:53 B$ setup_b_lb.sh mode xdp
+2026-11-02 15:47:53 C$ setup_c_server.sh mode guarded
+2026-11-02 15:47:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:48:37 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:49:21 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:50:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:50:49 B$ setup_b_lb.sh mode xdp
+2026-11-02 15:50:49 C$ setup_c_server.sh mode guarded
+2026-11-02 15:50:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:51:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:52:17 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:53:01 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:53:44 B$ setup_b_lb.sh mode xdp
+2026-11-02 15:53:45 C$ setup_c_server.sh mode guarded
+2026-11-02 15:53:45 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:54:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:55:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:55:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:56:40 B$ setup_b_lb.sh mode xdp
+2026-11-02 15:56:41 C$ setup_c_server.sh mode guarded
+2026-11-02 15:56:41 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:57:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:58:08 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:58:52 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 15:59:36 B$ setup_b_lb.sh mode xdp
+2026-11-02 15:59:36 C$ setup_c_server.sh mode guarded
+2026-11-02 15:59:37 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:00:20 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:01:04 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:01:48 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:02:32 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:02:32 C$ setup_c_server.sh mode guarded
+2026-11-02 16:02:32 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:03:16 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:04:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:04:44 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:05:27 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:05:28 C$ setup_c_server.sh mode guarded
+2026-11-02 16:05:28 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:06:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:06:55 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:07:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:08:23 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:08:23 C$ setup_c_server.sh mode guarded
+2026-11-02 16:08:24 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:09:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:09:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:10:35 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:11:19 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:11:19 C$ setup_c_server.sh mode guarded
+2026-11-02 16:11:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:12:03 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:12:47 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:13:31 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:14:14 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:14:15 C$ setup_c_server.sh mode guarded
+2026-11-02 16:14:15 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:14:59 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:15:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:16:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:17:10 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:17:10 C$ setup_c_server.sh mode guarded
+2026-11-02 16:17:11 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:17:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:18:38 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:19:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:20:06 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:20:06 C$ setup_c_server.sh mode guarded
+2026-11-02 16:20:06 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:20:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:21:34 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:22:18 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:23:01 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:23:02 C$ setup_c_server.sh mode guarded
+2026-11-02 16:23:02 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:23:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:24:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:25:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:25:57 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:25:57 C$ setup_c_server.sh mode guarded
+2026-11-02 16:25:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:26:41 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:27:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:28:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:28:53 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:28:53 C$ setup_c_server.sh mode guarded
+2026-11-02 16:28:53 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:29:37 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:30:21 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:31:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:31:48 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:31:49 C$ setup_c_server.sh mode guarded
+2026-11-02 16:31:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:32:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:33:16 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:34:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:34:44 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:34:44 C$ setup_c_server.sh mode guarded
+2026-11-02 16:34:45 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:35:28 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:36:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:36:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:37:40 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:37:40 C$ setup_c_server.sh mode guarded
+2026-11-02 16:37:40 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:38:24 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:39:08 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:39:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:40:35 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:40:36 C$ setup_c_server.sh mode guarded
+2026-11-02 16:40:36 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:41:20 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:42:04 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:42:47 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:43:31 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:43:31 C$ setup_c_server.sh mode guarded
+2026-11-02 16:43:32 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:44:15 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:44:59 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:45:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:46:27 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:46:27 C$ setup_c_server.sh mode guarded
+2026-11-02 16:46:27 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:47:11 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:47:55 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:48:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:49:22 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:49:23 C$ setup_c_server.sh mode guarded
+2026-11-02 16:49:23 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:50:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:50:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:51:34 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:52:18 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:52:18 C$ setup_c_server.sh mode guarded
+2026-11-02 16:52:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:53:02 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:53:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:54:30 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:55:14 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:55:14 C$ setup_c_server.sh mode guarded
+2026-11-02 16:55:14 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:55:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:56:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:57:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:58:09 B$ setup_b_lb.sh mode xdp
+2026-11-02 16:58:10 C$ setup_c_server.sh mode guarded
+2026-11-02 16:58:10 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:58:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 16:59:38 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:00:21 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:01:05 B$ setup_b_lb.sh mode xdp
+2026-11-02 17:01:06 C$ setup_c_server.sh mode guarded
+2026-11-02 17:01:06 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:01:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:02:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:03:17 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:04:01 B$ setup_b_lb.sh mode xdp
+2026-11-02 17:04:01 C$ setup_c_server.sh mode guarded
+2026-11-02 17:04:02 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:04:45 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:05:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:06:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-02 17:06:57 C$ setup_c_server.sh mode guarded
+2026-11-02 17:06:57 C$ setup_c_server.sh quota 100% 100% 100%
+2026-11-02 17:06:57 C$ setup_c_server.sh probe-drop 0
+2026-11-02 17:06:57 B$ setup_b_lb.sh mode xdp
+=== 2026-11-03 04:10:54  tcase/4.5.sh
+2026-11-03 04:10:54 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+== conntrack
+net.netfilter.nf_conntrack_buckets = 262144
+net.netfilter.nf_conntrack_max = 262144
+net.netfilter.nf_conntrack_udp_timeout = 30
+net.netfilter.nf_conntrack_udp_timeout_stream = 120
+net.nf_conntrack_max = 262144
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -- DURATION="20"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 750000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -- TEST1_MODES="xdp ipvs nft ipt nginx haproxy"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- PMTU_PPS="50000"
+declare -x TEST4_VARIANTS="ipvs:rr ipvs:wlc nft:rr ipt:rr nginx:least_conn haproxy:leastconn"
+declare -x TEST4_LEVELS="50 60 70 80"
+declare -x TEST4_SAT_REPS="0"
+declare -A QUOTA=([1-0.5-0.5]="40% 20% 20%" [1-1-1]="40% 40% 40%" [unequal]="100% 50% 25%" [1-1-0.5]="40% 40% 20%" [1-0.5-0.25]="40% 20% 10%" [equal]="100% 100% 100%" [dynamic_after]="40% 40% 20%" )
+declare -- TEST4_SCENARIOS="1-1-1 1-1-0.5 1-0.5-0.5 1-0.5-0.25"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-11-03 04:11:06 B$ setup_b_lb.sh mode ipvs
+2026-11-03 04:11:07 C$ setup_c_server.sh mode guarded
+2026-11-03 04:11:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:11:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:12:35 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:13:18 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:14:02 B$ setup_b_lb.sh mode ipvs
+2026-11-03 04:14:03 C$ setup_c_server.sh mode guarded
+2026-11-03 04:14:03 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:14:47 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:15:30 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:16:14 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:16:58 B$ setup_b_lb.sh mode nft
+2026-11-03 04:16:58 C$ setup_c_server.sh mode nat
+2026-11-03 04:16:59 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:17:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:18:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:19:10 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:19:54 B$ setup_b_lb.sh mode ipt
+2026-11-03 04:19:54 C$ setup_c_server.sh mode nat
+2026-11-03 04:19:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:20:38 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:21:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:22:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:22:49 B$ setup_b_lb.sh mode nginx
+2026-11-03 04:22:50 C$ setup_c_server.sh mode guarded
+2026-11-03 04:22:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:23:34 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:24:17 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:25:01 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:25:45 B$ setup_b_lb.sh mode haproxy
+2026-11-03 04:25:45 C$ setup_c_server.sh mode guarded
+2026-11-03 04:25:45 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:26:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:27:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:27:57 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:28:40 B$ setup_b_lb.sh mode ipvs
+2026-11-03 04:28:41 C$ setup_c_server.sh mode guarded
+2026-11-03 04:28:41 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:29:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:30:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:30:52 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:31:36 B$ setup_b_lb.sh mode ipvs
+2026-11-03 04:31:37 C$ setup_c_server.sh mode guarded
+2026-11-03 04:31:37 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:32:21 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:33:04 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:33:48 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:34:32 B$ setup_b_lb.sh mode nft
+2026-11-03 04:34:32 C$ setup_c_server.sh mode nat
+2026-11-03 04:34:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:35:16 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:36:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:36:44 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:37:27 B$ setup_b_lb.sh mode ipt
+2026-11-03 04:37:28 C$ setup_c_server.sh mode nat
+2026-11-03 04:37:28 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:38:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:38:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:39:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:40:23 B$ setup_b_lb.sh mode nginx
+2026-11-03 04:40:23 C$ setup_c_server.sh mode guarded
+2026-11-03 04:40:24 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:41:08 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:41:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:42:35 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:43:19 B$ setup_b_lb.sh mode haproxy
+2026-11-03 04:43:19 C$ setup_c_server.sh mode guarded
+2026-11-03 04:43:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:44:03 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:44:47 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:45:31 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:46:15 B$ setup_b_lb.sh mode ipvs
+2026-11-03 04:46:15 C$ setup_c_server.sh mode guarded
+2026-11-03 04:46:15 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:46:59 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:47:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:48:27 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:49:10 B$ setup_b_lb.sh mode ipvs
+2026-11-03 04:49:11 C$ setup_c_server.sh mode guarded
+2026-11-03 04:49:11 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:49:55 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:50:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:51:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:52:06 B$ setup_b_lb.sh mode nft
+2026-11-03 04:52:07 C$ setup_c_server.sh mode nat
+2026-11-03 04:52:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:52:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:53:34 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:54:18 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:55:02 B$ setup_b_lb.sh mode ipt
+2026-11-03 04:55:02 C$ setup_c_server.sh mode nat
+2026-11-03 04:55:03 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:55:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:56:30 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:57:14 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:57:57 B$ setup_b_lb.sh mode nginx
+2026-11-03 04:57:58 C$ setup_c_server.sh mode guarded
+2026-11-03 04:57:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:58:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 04:59:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:00:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:00:53 B$ setup_b_lb.sh mode haproxy
+2026-11-03 05:00:53 C$ setup_c_server.sh mode guarded
+2026-11-03 05:00:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:01:37 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:02:21 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:03:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:03:49 B$ setup_b_lb.sh mode ipvs
+2026-11-03 05:03:49 C$ setup_c_server.sh mode guarded
+2026-11-03 05:03:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:04:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:05:17 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:06:01 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:06:44 B$ setup_b_lb.sh mode ipvs
+2026-11-03 05:06:45 C$ setup_c_server.sh mode guarded
+2026-11-03 05:06:45 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:07:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:08:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:08:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:09:40 B$ setup_b_lb.sh mode nft
+2026-11-03 05:09:41 C$ setup_c_server.sh mode nat
+2026-11-03 05:09:41 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:10:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:11:08 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:11:52 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:12:36 B$ setup_b_lb.sh mode ipt
+2026-11-03 05:12:36 C$ setup_c_server.sh mode nat
+2026-11-03 05:12:36 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:13:20 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:14:04 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:14:48 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:15:31 B$ setup_b_lb.sh mode nginx
+2026-11-03 05:15:32 C$ setup_c_server.sh mode guarded
+2026-11-03 05:15:32 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:16:16 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:17:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:17:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:18:27 B$ setup_b_lb.sh mode haproxy
+2026-11-03 05:18:28 C$ setup_c_server.sh mode guarded
+2026-11-03 05:18:28 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:19:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:19:55 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:20:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:21:23 B$ setup_b_lb.sh mode ipvs
+2026-11-03 05:21:23 C$ setup_c_server.sh mode guarded
+2026-11-03 05:21:24 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:22:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:22:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:23:35 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:24:19 B$ setup_b_lb.sh mode ipvs
+2026-11-03 05:24:19 C$ setup_c_server.sh mode guarded
+2026-11-03 05:24:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:25:03 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:25:47 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:26:31 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:27:14 B$ setup_b_lb.sh mode nft
+2026-11-03 05:27:15 C$ setup_c_server.sh mode nat
+2026-11-03 05:27:15 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:27:59 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:28:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:29:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:30:10 B$ setup_b_lb.sh mode ipt
+2026-11-03 05:30:10 C$ setup_c_server.sh mode nat
+2026-11-03 05:30:11 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:30:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:31:38 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:32:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:33:05 B$ setup_b_lb.sh mode nginx
+2026-11-03 05:33:06 C$ setup_c_server.sh mode guarded
+2026-11-03 05:33:06 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:33:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:34:34 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:35:17 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:36:01 B$ setup_b_lb.sh mode haproxy
+2026-11-03 05:36:01 C$ setup_c_server.sh mode guarded
+2026-11-03 05:36:02 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:36:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:37:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:38:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:38:57 B$ setup_b_lb.sh mode ipvs
+2026-11-03 05:38:57 C$ setup_c_server.sh mode guarded
+2026-11-03 05:38:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:39:41 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:40:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:41:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:41:53 B$ setup_b_lb.sh mode ipvs
+2026-11-03 05:41:53 C$ setup_c_server.sh mode guarded
+2026-11-03 05:41:53 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:42:37 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:43:21 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:44:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:44:48 B$ setup_b_lb.sh mode nft
+2026-11-03 05:44:49 C$ setup_c_server.sh mode nat
+2026-11-03 05:44:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:45:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:46:17 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:47:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:47:44 B$ setup_b_lb.sh mode ipt
+2026-11-03 05:47:44 C$ setup_c_server.sh mode nat
+2026-11-03 05:47:45 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:48:28 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:49:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:49:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:50:40 B$ setup_b_lb.sh mode nginx
+2026-11-03 05:50:40 C$ setup_c_server.sh mode guarded
+2026-11-03 05:50:40 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:51:24 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:52:08 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:52:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:53:35 B$ setup_b_lb.sh mode haproxy
+2026-11-03 05:53:36 C$ setup_c_server.sh mode guarded
+2026-11-03 05:53:36 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:54:20 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:55:04 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:55:47 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:56:31 B$ setup_b_lb.sh mode ipvs
+2026-11-03 05:56:32 C$ setup_c_server.sh mode guarded
+2026-11-03 05:56:32 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:57:16 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:58:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:58:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 05:59:27 B$ setup_b_lb.sh mode ipvs
+2026-11-03 05:59:27 C$ setup_c_server.sh mode guarded
+2026-11-03 05:59:28 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:00:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:00:55 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:01:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:02:23 B$ setup_b_lb.sh mode nft
+2026-11-03 06:02:23 C$ setup_c_server.sh mode nat
+2026-11-03 06:02:24 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:03:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:03:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:04:35 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:05:19 B$ setup_b_lb.sh mode ipt
+2026-11-03 06:05:19 C$ setup_c_server.sh mode nat
+2026-11-03 06:05:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:06:03 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:06:47 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:07:30 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:08:14 B$ setup_b_lb.sh mode nginx
+2026-11-03 06:08:14 C$ setup_c_server.sh mode guarded
+2026-11-03 06:08:15 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:08:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:09:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:10:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:11:10 B$ setup_b_lb.sh mode haproxy
+2026-11-03 06:11:10 C$ setup_c_server.sh mode guarded
+2026-11-03 06:11:10 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:11:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:12:38 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:13:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:14:05 B$ setup_b_lb.sh mode ipvs
+2026-11-03 06:14:06 C$ setup_c_server.sh mode guarded
+2026-11-03 06:14:06 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:14:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:15:34 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:16:17 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:17:01 B$ setup_b_lb.sh mode ipvs
+2026-11-03 06:17:02 C$ setup_c_server.sh mode guarded
+2026-11-03 06:17:02 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:17:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:18:30 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:19:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:19:57 B$ setup_b_lb.sh mode nft
+2026-11-03 06:19:58 C$ setup_c_server.sh mode nat
+2026-11-03 06:19:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:20:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:21:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:22:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:22:53 B$ setup_b_lb.sh mode ipt
+2026-11-03 06:22:53 C$ setup_c_server.sh mode nat
+2026-11-03 06:22:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:23:38 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:24:21 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:25:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:25:49 B$ setup_b_lb.sh mode nginx
+2026-11-03 06:25:49 C$ setup_c_server.sh mode guarded
+2026-11-03 06:25:49 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:26:33 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:27:17 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:28:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:28:44 B$ setup_b_lb.sh mode haproxy
+2026-11-03 06:28:45 C$ setup_c_server.sh mode guarded
+2026-11-03 06:28:45 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:29:29 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:30:13 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:30:56 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:31:40 B$ setup_b_lb.sh mode ipvs
+2026-11-03 06:31:41 C$ setup_c_server.sh mode guarded
+2026-11-03 06:31:41 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:32:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:33:08 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:33:52 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:34:36 B$ setup_b_lb.sh mode ipvs
+2026-11-03 06:34:36 C$ setup_c_server.sh mode guarded
+2026-11-03 06:34:37 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:35:20 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:36:04 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:36:48 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:37:31 B$ setup_b_lb.sh mode nft
+2026-11-03 06:37:32 C$ setup_c_server.sh mode nat
+2026-11-03 06:37:32 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:38:16 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:39:00 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:39:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:40:27 B$ setup_b_lb.sh mode ipt
+2026-11-03 06:40:28 C$ setup_c_server.sh mode nat
+2026-11-03 06:40:28 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:41:12 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:41:55 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:42:39 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:43:23 B$ setup_b_lb.sh mode nginx
+2026-11-03 06:43:23 C$ setup_c_server.sh mode guarded
+2026-11-03 06:43:23 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:44:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:44:51 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:45:35 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:46:18 B$ setup_b_lb.sh mode haproxy
+2026-11-03 06:46:19 C$ setup_c_server.sh mode guarded
+2026-11-03 06:46:19 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:47:03 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:47:47 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:48:31 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:49:14 B$ setup_b_lb.sh mode ipvs
+2026-11-03 06:49:15 C$ setup_c_server.sh mode guarded
+2026-11-03 06:49:15 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:49:59 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:50:43 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:51:26 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:52:10 B$ setup_b_lb.sh mode ipvs
+2026-11-03 06:52:11 C$ setup_c_server.sh mode guarded
+2026-11-03 06:52:11 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:52:55 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:53:38 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:54:22 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:55:06 B$ setup_b_lb.sh mode nft
+2026-11-03 06:55:06 C$ setup_c_server.sh mode nat
+2026-11-03 06:55:07 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:55:50 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:56:34 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:57:18 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:58:02 B$ setup_b_lb.sh mode ipt
+2026-11-03 06:58:02 C$ setup_c_server.sh mode nat
+2026-11-03 06:58:02 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:58:46 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 06:59:30 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:00:14 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:00:57 B$ setup_b_lb.sh mode nginx
+2026-11-03 07:00:58 C$ setup_c_server.sh mode guarded
+2026-11-03 07:00:58 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:01:42 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:02:25 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:03:09 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:03:53 B$ setup_b_lb.sh mode haproxy
+2026-11-03 07:03:53 C$ setup_c_server.sh mode guarded
+2026-11-03 07:03:54 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:04:37 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:05:21 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:06:05 C$ setup_c_server.sh quota 40% 20% 10%
+2026-11-03 07:06:49 C$ setup_c_server.sh mode guarded
+2026-11-03 07:06:49 C$ setup_c_server.sh quota 100% 100% 100%
+2026-11-03 07:06:49 C$ setup_c_server.sh probe-drop 0
+2026-11-03 07:06:50 B$ setup_b_lb.sh mode none

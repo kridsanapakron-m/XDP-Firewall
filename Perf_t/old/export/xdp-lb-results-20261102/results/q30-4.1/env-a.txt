@@ -1,0 +1,1191 @@
+=== 2026-10-20 13:26:29  tcase/4.1.sh
+2026-10-20 13:26:29 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -- DURATION="20"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -- TEST1_MODES="xdp ipvs nft ipt nginx haproxy"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -x TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-20 13:26:35 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:26:36 C$ setup_c_server.sh mode guarded
+2026-10-20 13:26:36 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:27:19 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:28:03 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:28:47 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:29:30 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:29:31 C$ setup_c_server.sh mode guarded
+2026-10-20 13:29:31 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:30:15 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:30:59 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:31:42 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:32:26 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:32:27 C$ setup_c_server.sh mode guarded
+2026-10-20 13:32:27 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:33:10 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:33:54 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:34:38 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:35:22 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:35:22 C$ setup_c_server.sh mode guarded
+2026-10-20 13:35:22 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:36:06 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:36:50 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:37:33 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:37:34 C$ setup_c_server.sh mode guarded
+2026-10-20 13:37:34 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:38:18 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:39:01 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:39:45 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:39:46 C$ setup_c_server.sh mode guarded
+2026-10-20 13:39:46 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:40:29 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:41:13 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:41:57 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:41:57 C$ setup_c_server.sh mode guarded
+2026-10-20 13:41:58 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:42:41 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:43:25 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:44:09 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:44:09 C$ setup_c_server.sh mode guarded
+2026-10-20 13:44:09 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:44:53 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:45:37 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:46:20 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:46:21 C$ setup_c_server.sh mode guarded
+2026-10-20 13:46:21 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:47:05 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:47:49 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:48:32 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:48:33 C$ setup_c_server.sh mode guarded
+2026-10-20 13:48:33 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:49:17 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:50:00 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:50:44 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:50:44 C$ setup_c_server.sh mode guarded
+2026-10-20 13:50:45 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:51:29 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:52:12 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:52:56 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:52:56 C$ setup_c_server.sh mode guarded
+2026-10-20 13:52:57 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:53:40 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:54:24 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:55:08 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:55:08 C$ setup_c_server.sh mode guarded
+2026-10-20 13:55:08 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:55:52 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:56:36 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:57:19 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:57:20 C$ setup_c_server.sh mode guarded
+2026-10-20 13:57:20 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:58:04 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:58:48 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 13:59:31 B$ setup_b_lb.sh mode xdp
+2026-10-20 13:59:32 C$ setup_c_server.sh mode guarded
+2026-10-20 13:59:32 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:00:16 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:00:59 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:01:43 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:01:44 C$ setup_c_server.sh mode guarded
+2026-10-20 14:01:44 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:02:27 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:03:11 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:03:55 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:03:55 C$ setup_c_server.sh mode guarded
+2026-10-20 14:03:55 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:04:39 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:05:23 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:06:07 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:06:07 C$ setup_c_server.sh mode guarded
+2026-10-20 14:06:07 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:06:51 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:07:35 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:08:18 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:08:19 C$ setup_c_server.sh mode guarded
+2026-10-20 14:08:19 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:09:03 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:09:46 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:10:30 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:10:31 C$ setup_c_server.sh mode guarded
+2026-10-20 14:10:31 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:11:14 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:11:58 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:12:42 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:12:42 C$ setup_c_server.sh mode guarded
+2026-10-20 14:12:42 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:13:26 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:14:10 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:14:54 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:14:54 C$ setup_c_server.sh mode guarded
+2026-10-20 14:14:54 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:15:38 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:16:22 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:17:05 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:17:06 C$ setup_c_server.sh mode guarded
+2026-10-20 14:17:06 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:17:50 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:18:33 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:19:17 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:19:18 C$ setup_c_server.sh mode guarded
+2026-10-20 14:19:18 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:20:01 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:20:45 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:21:29 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:21:29 C$ setup_c_server.sh mode guarded
+2026-10-20 14:21:29 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:22:13 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:22:57 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:23:41 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:23:41 C$ setup_c_server.sh mode guarded
+2026-10-20 14:23:41 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:24:25 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:25:09 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:25:52 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:25:53 C$ setup_c_server.sh mode guarded
+2026-10-20 14:25:53 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:26:37 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:27:20 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:28:04 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:28:05 C$ setup_c_server.sh mode guarded
+2026-10-20 14:28:05 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:28:48 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:29:32 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:30:16 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:30:16 C$ setup_c_server.sh mode guarded
+2026-10-20 14:30:17 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:31:00 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:31:44 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:32:28 B$ setup_b_lb.sh mode xdp
+2026-10-20 14:32:28 C$ setup_c_server.sh mode guarded
+2026-10-20 14:32:28 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:33:12 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:33:56 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 14:34:39 C$ setup_c_server.sh mode guarded
+2026-10-20 14:34:40 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-20 14:34:40 C$ setup_c_server.sh probe-drop 0
+2026-10-20 14:34:40 B$ setup_b_lb.sh mode xdp
+=== 2026-10-20 21:42:14  tcase/4.1.sh
+2026-10-20 21:42:14 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -- DURATION="20"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -- TEST1_MODES="xdp ipvs nft ipt nginx haproxy"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -x TEST4_VARIANTS="ipvs:rr ipvs:wlc"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-20 21:42:19 B$ setup_b_lb.sh mode ipvs
+2026-10-20 21:42:20 C$ setup_c_server.sh mode guarded
+2026-10-20 21:42:20 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:43:04 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:43:47 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:44:31 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:45:15 B$ setup_b_lb.sh mode ipvs
+2026-10-20 21:45:15 C$ setup_c_server.sh mode guarded
+2026-10-20 21:45:15 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:45:59 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:46:43 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:47:26 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:48:10 B$ setup_b_lb.sh mode ipvs
+2026-10-20 21:48:10 C$ setup_c_server.sh mode guarded
+2026-10-20 21:48:11 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:48:54 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:49:38 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:50:21 B$ setup_b_lb.sh mode ipvs
+2026-10-20 21:50:22 C$ setup_c_server.sh mode guarded
+2026-10-20 21:50:22 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:51:06 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:51:50 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:52:33 B$ setup_b_lb.sh mode ipvs
+2026-10-20 21:52:34 C$ setup_c_server.sh mode guarded
+2026-10-20 21:52:34 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:53:18 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:54:01 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:54:45 B$ setup_b_lb.sh mode ipvs
+2026-10-20 21:54:45 C$ setup_c_server.sh mode guarded
+2026-10-20 21:54:46 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:55:29 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:56:13 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:56:57 B$ setup_b_lb.sh mode ipvs
+2026-10-20 21:56:57 C$ setup_c_server.sh mode guarded
+2026-10-20 21:56:57 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:57:41 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:58:25 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:59:08 B$ setup_b_lb.sh mode ipvs
+2026-10-20 21:59:09 C$ setup_c_server.sh mode guarded
+2026-10-20 21:59:09 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 21:59:53 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:00:36 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:01:20 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:01:21 C$ setup_c_server.sh mode guarded
+2026-10-20 22:01:21 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:02:04 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:02:48 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:03:32 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:03:32 C$ setup_c_server.sh mode guarded
+2026-10-20 22:03:32 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:04:16 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:05:00 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:05:43 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:05:44 C$ setup_c_server.sh mode guarded
+2026-10-20 22:05:44 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:06:28 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:07:11 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:07:55 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:07:55 C$ setup_c_server.sh mode guarded
+2026-10-20 22:07:56 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:08:40 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:09:23 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:10:07 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:10:07 C$ setup_c_server.sh mode guarded
+2026-10-20 22:10:07 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:10:51 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:11:35 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:12:18 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:12:19 C$ setup_c_server.sh mode guarded
+2026-10-20 22:12:19 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:13:03 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:13:46 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:14:30 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:14:31 C$ setup_c_server.sh mode guarded
+2026-10-20 22:14:31 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:15:14 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:15:58 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:16:42 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:16:42 C$ setup_c_server.sh mode guarded
+2026-10-20 22:16:42 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:17:26 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:18:10 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:18:54 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:18:54 C$ setup_c_server.sh mode guarded
+2026-10-20 22:18:54 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:19:38 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:20:22 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:21:05 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:21:06 C$ setup_c_server.sh mode guarded
+2026-10-20 22:21:06 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:21:50 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:22:33 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:23:17 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:23:17 C$ setup_c_server.sh mode guarded
+2026-10-20 22:23:18 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:24:01 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:24:45 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:25:29 B$ setup_b_lb.sh mode ipvs
+2026-10-20 22:25:29 C$ setup_c_server.sh mode guarded
+2026-10-20 22:25:29 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:26:13 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:26:57 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:27:40 C$ setup_c_server.sh mode guarded
+2026-10-20 22:27:41 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-20 22:27:41 C$ setup_c_server.sh probe-drop 0
+2026-10-20 22:27:41 B$ setup_b_lb.sh mode none
+=== 2026-10-20 22:57:44  tcase/4.1.sh
+2026-10-20 22:57:44 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -- DURATION="20"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -- TEST1_MODES="xdp ipvs nft ipt nginx haproxy"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -x TEST4_VARIANTS="nft:rr ipt:rr"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-20 22:57:49 B$ setup_b_lb.sh mode nft
+2026-10-20 22:57:49 C$ setup_c_server.sh mode nat
+2026-10-20 22:57:50 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:58:33 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 22:59:17 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:00:00 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:00:44 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:00:44 C$ setup_c_server.sh mode nat
+2026-10-20 23:00:45 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:01:28 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:02:12 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:02:55 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:03:39 B$ setup_b_lb.sh mode nft
+2026-10-20 23:03:40 C$ setup_c_server.sh mode nat
+2026-10-20 23:03:40 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:04:23 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:05:07 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:05:51 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:05:51 C$ setup_c_server.sh mode nat
+2026-10-20 23:05:51 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:06:35 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:07:19 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:08:02 B$ setup_b_lb.sh mode nft
+2026-10-20 23:08:03 C$ setup_c_server.sh mode nat
+2026-10-20 23:08:03 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:08:46 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:09:30 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:10:14 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:10:14 C$ setup_c_server.sh mode nat
+2026-10-20 23:10:14 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:10:58 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:11:42 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:12:26 B$ setup_b_lb.sh mode nft
+2026-10-20 23:12:26 C$ setup_c_server.sh mode nat
+2026-10-20 23:12:26 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:13:10 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:13:54 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:14:37 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:14:37 C$ setup_c_server.sh mode nat
+2026-10-20 23:14:38 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:15:22 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:16:05 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:16:49 B$ setup_b_lb.sh mode nft
+2026-10-20 23:16:49 C$ setup_c_server.sh mode nat
+2026-10-20 23:16:49 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:17:33 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:18:17 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:19:00 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:19:01 C$ setup_c_server.sh mode nat
+2026-10-20 23:19:01 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:19:45 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:20:28 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:21:12 B$ setup_b_lb.sh mode nft
+2026-10-20 23:21:12 C$ setup_c_server.sh mode nat
+2026-10-20 23:21:13 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:21:56 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:22:40 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:23:23 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:23:24 C$ setup_c_server.sh mode nat
+2026-10-20 23:23:24 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:24:08 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:24:51 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:25:35 B$ setup_b_lb.sh mode nft
+2026-10-20 23:25:35 C$ setup_c_server.sh mode nat
+2026-10-20 23:25:36 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:26:19 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:27:03 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:27:46 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:27:47 C$ setup_c_server.sh mode nat
+2026-10-20 23:27:47 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:28:31 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:29:14 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:29:58 B$ setup_b_lb.sh mode nft
+2026-10-20 23:29:58 C$ setup_c_server.sh mode nat
+2026-10-20 23:29:59 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:30:42 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:31:26 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:32:09 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:32:10 C$ setup_c_server.sh mode nat
+2026-10-20 23:32:10 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:32:54 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:33:37 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:34:21 B$ setup_b_lb.sh mode nft
+2026-10-20 23:34:21 C$ setup_c_server.sh mode nat
+2026-10-20 23:34:22 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:35:05 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:35:49 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:36:33 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:36:33 C$ setup_c_server.sh mode nat
+2026-10-20 23:36:33 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:37:17 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:38:01 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:38:44 B$ setup_b_lb.sh mode nft
+2026-10-20 23:38:45 C$ setup_c_server.sh mode nat
+2026-10-20 23:38:45 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:39:28 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:40:12 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:40:56 B$ setup_b_lb.sh mode ipt
+2026-10-20 23:40:56 C$ setup_c_server.sh mode nat
+2026-10-20 23:40:56 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:41:40 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:42:24 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-20 23:43:07 C$ setup_c_server.sh mode guarded
+2026-10-20 23:43:08 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-20 23:43:08 C$ setup_c_server.sh probe-drop 0
+2026-10-20 23:43:08 B$ setup_b_lb.sh mode none
+=== 2026-10-21 00:13:11  tcase/4.1.sh
+2026-10-21 00:13:11 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -- DURATION="20"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -- TEST1_MODES="xdp ipvs nft ipt nginx haproxy"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -x TEST4_VARIANTS="nginx:least_conn haproxy:leastconn"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-21 00:13:16 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:13:17 C$ setup_c_server.sh mode guarded
+2026-10-21 00:13:17 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:14:01 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:14:44 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:15:28 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:16:12 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:16:12 C$ setup_c_server.sh mode guarded
+2026-10-21 00:16:12 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:16:56 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:17:40 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:18:23 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:19:07 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:19:08 C$ setup_c_server.sh mode guarded
+2026-10-21 00:19:08 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:19:51 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:20:35 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:21:18 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:21:19 C$ setup_c_server.sh mode guarded
+2026-10-21 00:21:19 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:22:03 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:22:47 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:23:30 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:23:31 C$ setup_c_server.sh mode guarded
+2026-10-21 00:23:31 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:24:15 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:24:58 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:25:42 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:25:42 C$ setup_c_server.sh mode guarded
+2026-10-21 00:25:43 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:26:26 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:27:10 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:27:54 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:27:54 C$ setup_c_server.sh mode guarded
+2026-10-21 00:27:55 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:28:38 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:29:22 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:30:05 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:30:06 C$ setup_c_server.sh mode guarded
+2026-10-21 00:30:06 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:30:50 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:31:33 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:32:17 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:32:18 C$ setup_c_server.sh mode guarded
+2026-10-21 00:32:18 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:33:01 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:33:45 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:34:29 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:34:29 C$ setup_c_server.sh mode guarded
+2026-10-21 00:34:29 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:35:13 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:35:57 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:36:41 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:36:41 C$ setup_c_server.sh mode guarded
+2026-10-21 00:36:41 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:37:25 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:38:08 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:38:52 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:38:52 C$ setup_c_server.sh mode guarded
+2026-10-21 00:38:53 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:39:37 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:40:20 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:41:04 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:41:04 C$ setup_c_server.sh mode guarded
+2026-10-21 00:41:05 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:41:48 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:42:32 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:43:15 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:43:16 C$ setup_c_server.sh mode guarded
+2026-10-21 00:43:16 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:44:00 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:44:43 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:45:27 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:45:28 C$ setup_c_server.sh mode guarded
+2026-10-21 00:45:28 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:46:11 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:46:55 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:47:39 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:47:39 C$ setup_c_server.sh mode guarded
+2026-10-21 00:47:40 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:48:23 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:49:07 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:49:51 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:49:51 C$ setup_c_server.sh mode guarded
+2026-10-21 00:49:51 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:50:35 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:51:19 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:52:02 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:52:03 C$ setup_c_server.sh mode guarded
+2026-10-21 00:52:03 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:52:47 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:53:30 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:54:14 B$ setup_b_lb.sh mode nginx
+2026-10-21 00:54:15 C$ setup_c_server.sh mode guarded
+2026-10-21 00:54:15 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:54:58 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:55:42 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:56:26 B$ setup_b_lb.sh mode haproxy
+2026-10-21 00:56:26 C$ setup_c_server.sh mode guarded
+2026-10-21 00:56:26 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:57:10 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:57:54 C$ setup_c_server.sh quota 30% 30% 30%
+2026-10-21 00:58:38 C$ setup_c_server.sh mode guarded
+2026-10-21 00:58:38 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-21 00:58:38 C$ setup_c_server.sh probe-drop 0
+2026-10-21 00:58:38 B$ setup_b_lb.sh mode none

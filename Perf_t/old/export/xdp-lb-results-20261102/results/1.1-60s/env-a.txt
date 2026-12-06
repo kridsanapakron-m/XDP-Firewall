@@ -1,0 +1,3036 @@
+=== 2026-10-23 15:29:11  tcase/1.1.sh
+2026-10-23 15:29:11 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="5"
+declare -- REPS_TEST2="5"
+declare -- REPS_TEST3="5"
+declare -- REPS_HTTP="5"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="xdp"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 15:29:13 B$ setup_b_lb.sh mode xdp
+2026-10-23 15:29:13 C$ setup_c_server.sh mode guarded
+=== 2026-10-23 15:50:29  tcase/1.1.sh
+2026-10-23 15:50:29 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="5"
+declare -- REPS_TEST2="5"
+declare -- REPS_TEST3="5"
+declare -- REPS_HTTP="5"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="xdp"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 15:50:31 B$ setup_b_lb.sh mode xdp
+2026-10-23 15:50:31 C$ setup_c_server.sh mode guarded
+2026-10-23 16:03:46 B$ setup_b_lb.sh mode xdp
+2026-10-23 16:03:47 C$ setup_c_server.sh mode guarded
+2026-10-23 16:18:21 B$ setup_b_lb.sh mode xdp
+2026-10-23 16:18:22 C$ setup_c_server.sh mode guarded
+2026-10-23 16:32:56 B$ setup_b_lb.sh mode xdp
+2026-10-23 16:32:57 C$ setup_c_server.sh mode guarded
+2026-10-23 16:47:31 B$ setup_b_lb.sh mode xdp
+2026-10-23 16:47:31 C$ setup_c_server.sh mode guarded
+2026-10-23 17:02:06 C$ setup_c_server.sh mode guarded
+2026-10-23 17:02:06 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-23 17:02:07 C$ setup_c_server.sh probe-drop 0
+2026-10-23 17:02:07 B$ setup_b_lb.sh mode xdp
+=== 2026-10-23 17:02:09  tcase/1.1.sh
+2026-10-23 17:02:09 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="xdp"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 17:02:11 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:02:12 C$ setup_c_server.sh mode guarded
+2026-10-23 17:02:12 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:02:13 C$ setup_c_server.sh mode guarded
+2026-10-23 17:02:13 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:02:13 C$ setup_c_server.sh mode guarded
+2026-10-23 17:02:14 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:02:14 C$ setup_c_server.sh mode guarded
+2026-10-23 17:02:15 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:02:15 C$ setup_c_server.sh mode guarded
+2026-10-23 17:02:16 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:02:16 C$ setup_c_server.sh mode guarded
+2026-10-23 17:16:51 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:16:51 C$ setup_c_server.sh mode guarded
+2026-10-23 17:31:26 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:31:26 C$ setup_c_server.sh mode guarded
+2026-10-23 17:46:00 B$ setup_b_lb.sh mode xdp
+2026-10-23 17:46:01 C$ setup_c_server.sh mode guarded
+2026-10-23 18:00:35 B$ setup_b_lb.sh mode xdp
+2026-10-23 18:00:36 C$ setup_c_server.sh mode guarded
+2026-10-23 18:15:10 C$ setup_c_server.sh mode guarded
+2026-10-23 18:15:10 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-23 18:15:11 C$ setup_c_server.sh probe-drop 0
+2026-10-23 18:15:11 B$ setup_b_lb.sh mode xdp
+=== 2026-10-23 18:15:13  tcase/1.1.sh
+2026-10-23 18:15:13 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="1"
+declare -- REPS_TEST2="1"
+declare -- REPS_TEST3="1"
+declare -- REPS_HTTP="1"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 18:15:15 B$ setup_b_lb.sh mode ipvs
+2026-10-23 18:15:19 C$ setup_c_server.sh mode guarded
+2026-10-23 18:29:54 B$ setup_b_lb.sh mode nft
+2026-10-23 18:29:54 C$ setup_c_server.sh mode nat
+2026-10-23 18:44:28 B$ setup_b_lb.sh mode ipt
+2026-10-23 18:44:29 C$ setup_c_server.sh mode nat
+2026-10-23 18:59:03 B$ setup_b_lb.sh mode nginx
+2026-10-23 18:59:03 C$ setup_c_server.sh mode guarded
+2026-10-23 19:13:37 C$ setup_c_server.sh mode guarded
+2026-10-23 19:13:37 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-23 19:13:37 C$ setup_c_server.sh probe-drop 0
+2026-10-23 19:13:38 B$ setup_b_lb.sh mode none
+=== 2026-10-23 19:13:40  tcase/1.1.sh
+2026-10-23 19:13:40 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="2"
+declare -- REPS_TEST2="2"
+declare -- REPS_TEST3="2"
+declare -- REPS_HTTP="2"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 19:13:43 B$ setup_b_lb.sh mode ipvs
+2026-10-23 19:13:43 C$ setup_c_server.sh mode guarded
+2026-10-23 19:13:44 B$ setup_b_lb.sh mode nft
+2026-10-23 19:13:44 C$ setup_c_server.sh mode nat
+2026-10-23 19:13:44 B$ setup_b_lb.sh mode ipt
+2026-10-23 19:13:45 C$ setup_c_server.sh mode nat
+2026-10-23 19:13:45 B$ setup_b_lb.sh mode nginx
+2026-10-23 19:13:46 C$ setup_c_server.sh mode guarded
+2026-10-23 19:13:46 B$ setup_b_lb.sh mode ipvs
+2026-10-23 19:13:46 C$ setup_c_server.sh mode guarded
+2026-10-23 19:28:21 B$ setup_b_lb.sh mode nft
+2026-10-23 19:28:21 C$ setup_c_server.sh mode nat
+2026-10-23 19:42:55 B$ setup_b_lb.sh mode ipt
+2026-10-23 19:42:56 C$ setup_c_server.sh mode nat
+2026-10-23 19:57:30 B$ setup_b_lb.sh mode nginx
+2026-10-23 19:57:30 C$ setup_c_server.sh mode guarded
+2026-10-23 20:12:04 C$ setup_c_server.sh mode guarded
+2026-10-23 20:12:05 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-23 20:12:05 C$ setup_c_server.sh probe-drop 0
+2026-10-23 20:12:05 B$ setup_b_lb.sh mode none
+=== 2026-10-23 20:12:08  tcase/1.1.sh
+2026-10-23 20:12:08 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="3"
+declare -- REPS_TEST2="3"
+declare -- REPS_TEST3="3"
+declare -- REPS_HTTP="3"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 20:12:12 B$ setup_b_lb.sh mode ipvs
+2026-10-23 20:12:12 C$ setup_c_server.sh mode guarded
+2026-10-23 20:12:12 B$ setup_b_lb.sh mode nft
+2026-10-23 20:12:13 C$ setup_c_server.sh mode nat
+2026-10-23 20:12:13 B$ setup_b_lb.sh mode ipt
+2026-10-23 20:12:14 C$ setup_c_server.sh mode nat
+2026-10-23 20:12:14 B$ setup_b_lb.sh mode nginx
+2026-10-23 20:12:15 C$ setup_c_server.sh mode guarded
+2026-10-23 20:12:15 B$ setup_b_lb.sh mode ipvs
+2026-10-23 20:12:16 C$ setup_c_server.sh mode guarded
+2026-10-23 20:12:16 B$ setup_b_lb.sh mode nft
+2026-10-23 20:12:16 C$ setup_c_server.sh mode nat
+2026-10-23 20:12:17 B$ setup_b_lb.sh mode ipt
+2026-10-23 20:12:17 C$ setup_c_server.sh mode nat
+2026-10-23 20:12:18 B$ setup_b_lb.sh mode nginx
+2026-10-23 20:12:18 C$ setup_c_server.sh mode guarded
+2026-10-23 20:12:18 B$ setup_b_lb.sh mode ipvs
+2026-10-23 20:12:19 C$ setup_c_server.sh mode guarded
+2026-10-23 20:26:54 B$ setup_b_lb.sh mode nft
+2026-10-23 20:26:54 C$ setup_c_server.sh mode nat
+2026-10-23 20:41:28 B$ setup_b_lb.sh mode ipt
+2026-10-23 20:41:29 C$ setup_c_server.sh mode nat
+2026-10-23 20:56:03 B$ setup_b_lb.sh mode nginx
+2026-10-23 20:56:03 C$ setup_c_server.sh mode guarded
+2026-10-23 21:10:38 C$ setup_c_server.sh mode guarded
+2026-10-23 21:10:38 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-23 21:10:38 C$ setup_c_server.sh probe-drop 0
+2026-10-23 21:10:39 B$ setup_b_lb.sh mode none
+=== 2026-10-23 21:10:42  tcase/1.1.sh
+2026-10-23 21:10:42 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="4"
+declare -- REPS_TEST2="4"
+declare -- REPS_TEST3="4"
+declare -- REPS_HTTP="4"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 21:10:46 B$ setup_b_lb.sh mode ipvs
+2026-10-23 21:10:46 C$ setup_c_server.sh mode guarded
+2026-10-23 21:10:47 B$ setup_b_lb.sh mode nft
+2026-10-23 21:10:47 C$ setup_c_server.sh mode nat
+2026-10-23 21:10:48 B$ setup_b_lb.sh mode ipt
+2026-10-23 21:10:48 C$ setup_c_server.sh mode nat
+2026-10-23 21:10:49 B$ setup_b_lb.sh mode nginx
+2026-10-23 21:10:49 C$ setup_c_server.sh mode guarded
+2026-10-23 21:10:50 B$ setup_b_lb.sh mode ipvs
+2026-10-23 21:10:50 C$ setup_c_server.sh mode guarded
+2026-10-23 21:10:50 B$ setup_b_lb.sh mode nft
+2026-10-23 21:10:51 C$ setup_c_server.sh mode nat
+2026-10-23 21:10:51 B$ setup_b_lb.sh mode ipt
+2026-10-23 21:10:52 C$ setup_c_server.sh mode nat
+2026-10-23 21:10:52 B$ setup_b_lb.sh mode nginx
+2026-10-23 21:10:52 C$ setup_c_server.sh mode guarded
+2026-10-23 21:10:53 B$ setup_b_lb.sh mode ipvs
+2026-10-23 21:10:53 C$ setup_c_server.sh mode guarded
+2026-10-23 21:10:54 B$ setup_b_lb.sh mode nft
+2026-10-23 21:10:54 C$ setup_c_server.sh mode nat
+2026-10-23 21:10:55 B$ setup_b_lb.sh mode ipt
+2026-10-23 21:10:55 C$ setup_c_server.sh mode nat
+2026-10-23 21:10:55 B$ setup_b_lb.sh mode nginx
+2026-10-23 21:10:56 C$ setup_c_server.sh mode guarded
+2026-10-23 21:10:56 B$ setup_b_lb.sh mode ipvs
+2026-10-23 21:10:57 C$ setup_c_server.sh mode guarded
+2026-10-23 21:25:31 B$ setup_b_lb.sh mode nft
+2026-10-23 21:25:32 C$ setup_c_server.sh mode nat
+2026-10-23 21:40:06 B$ setup_b_lb.sh mode ipt
+2026-10-23 21:40:06 C$ setup_c_server.sh mode nat
+2026-10-23 21:54:40 B$ setup_b_lb.sh mode nginx
+2026-10-23 21:54:41 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:15 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:15 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-23 22:09:16 C$ setup_c_server.sh probe-drop 0
+2026-10-23 22:09:16 B$ setup_b_lb.sh mode none
+=== 2026-10-23 22:09:20  tcase/1.1.sh
+2026-10-23 22:09:20 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="5"
+declare -- REPS_TEST2="5"
+declare -- REPS_TEST3="5"
+declare -- REPS_HTTP="5"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 22:09:24 B$ setup_b_lb.sh mode ipvs
+2026-10-23 22:09:25 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:25 B$ setup_b_lb.sh mode nft
+2026-10-23 22:09:26 C$ setup_c_server.sh mode nat
+2026-10-23 22:09:26 B$ setup_b_lb.sh mode ipt
+2026-10-23 22:09:27 C$ setup_c_server.sh mode nat
+2026-10-23 22:09:27 B$ setup_b_lb.sh mode nginx
+2026-10-23 22:09:27 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:28 B$ setup_b_lb.sh mode ipvs
+2026-10-23 22:09:28 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:29 B$ setup_b_lb.sh mode nft
+2026-10-23 22:09:29 C$ setup_c_server.sh mode nat
+2026-10-23 22:09:30 B$ setup_b_lb.sh mode ipt
+2026-10-23 22:09:30 C$ setup_c_server.sh mode nat
+2026-10-23 22:09:30 B$ setup_b_lb.sh mode nginx
+2026-10-23 22:09:31 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:31 B$ setup_b_lb.sh mode ipvs
+2026-10-23 22:09:31 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:32 B$ setup_b_lb.sh mode nft
+2026-10-23 22:09:32 C$ setup_c_server.sh mode nat
+2026-10-23 22:09:33 B$ setup_b_lb.sh mode ipt
+2026-10-23 22:09:33 C$ setup_c_server.sh mode nat
+2026-10-23 22:09:34 B$ setup_b_lb.sh mode nginx
+2026-10-23 22:09:34 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:34 B$ setup_b_lb.sh mode ipvs
+2026-10-23 22:09:35 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:35 B$ setup_b_lb.sh mode nft
+2026-10-23 22:09:36 C$ setup_c_server.sh mode nat
+2026-10-23 22:09:36 B$ setup_b_lb.sh mode ipt
+2026-10-23 22:09:37 C$ setup_c_server.sh mode nat
+2026-10-23 22:09:37 B$ setup_b_lb.sh mode nginx
+2026-10-23 22:09:37 C$ setup_c_server.sh mode guarded
+2026-10-23 22:09:38 B$ setup_b_lb.sh mode ipvs
+2026-10-23 22:09:38 C$ setup_c_server.sh mode guarded
+2026-10-23 22:24:13 B$ setup_b_lb.sh mode nft
+2026-10-23 22:24:13 C$ setup_c_server.sh mode nat
+2026-10-23 22:38:47 B$ setup_b_lb.sh mode ipt
+2026-10-23 22:38:48 C$ setup_c_server.sh mode nat
+2026-10-23 22:53:22 B$ setup_b_lb.sh mode nginx
+2026-10-23 22:53:22 C$ setup_c_server.sh mode guarded
+2026-10-23 23:07:56 C$ setup_c_server.sh mode guarded
+2026-10-23 23:07:57 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-23 23:07:57 C$ setup_c_server.sh probe-drop 0
+2026-10-23 23:07:57 B$ setup_b_lb.sh mode none
+=== 2026-10-23 23:08:02  tcase/1.1.sh
+2026-10-23 23:08:02 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="6"
+declare -- REPS_TEST2="6"
+declare -- REPS_TEST3="6"
+declare -- REPS_HTTP="6"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-23 23:08:07 B$ setup_b_lb.sh mode ipvs
+2026-10-23 23:08:07 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:07 B$ setup_b_lb.sh mode nft
+2026-10-23 23:08:08 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:08 B$ setup_b_lb.sh mode ipt
+2026-10-23 23:08:09 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:09 B$ setup_b_lb.sh mode nginx
+2026-10-23 23:08:10 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:10 B$ setup_b_lb.sh mode ipvs
+2026-10-23 23:08:11 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:11 B$ setup_b_lb.sh mode nft
+2026-10-23 23:08:11 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:12 B$ setup_b_lb.sh mode ipt
+2026-10-23 23:08:12 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:13 B$ setup_b_lb.sh mode nginx
+2026-10-23 23:08:13 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:13 B$ setup_b_lb.sh mode ipvs
+2026-10-23 23:08:14 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:14 B$ setup_b_lb.sh mode nft
+2026-10-23 23:08:15 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:15 B$ setup_b_lb.sh mode ipt
+2026-10-23 23:08:16 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:16 B$ setup_b_lb.sh mode nginx
+2026-10-23 23:08:17 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:17 B$ setup_b_lb.sh mode ipvs
+2026-10-23 23:08:18 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:18 B$ setup_b_lb.sh mode nft
+2026-10-23 23:08:18 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:19 B$ setup_b_lb.sh mode ipt
+2026-10-23 23:08:19 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:20 B$ setup_b_lb.sh mode nginx
+2026-10-23 23:08:20 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:21 B$ setup_b_lb.sh mode ipvs
+2026-10-23 23:08:21 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:21 B$ setup_b_lb.sh mode nft
+2026-10-23 23:08:22 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:22 B$ setup_b_lb.sh mode ipt
+2026-10-23 23:08:23 C$ setup_c_server.sh mode nat
+2026-10-23 23:08:23 B$ setup_b_lb.sh mode nginx
+2026-10-23 23:08:24 C$ setup_c_server.sh mode guarded
+2026-10-23 23:08:24 B$ setup_b_lb.sh mode ipvs
+2026-10-23 23:08:24 C$ setup_c_server.sh mode guarded
+2026-10-23 23:22:59 B$ setup_b_lb.sh mode nft
+2026-10-23 23:22:59 C$ setup_c_server.sh mode nat
+2026-10-23 23:37:33 B$ setup_b_lb.sh mode ipt
+2026-10-23 23:37:33 C$ setup_c_server.sh mode nat
+2026-10-23 23:52:06 B$ setup_b_lb.sh mode nginx
+2026-10-23 23:52:07 C$ setup_c_server.sh mode guarded
+2026-10-24 00:06:40 C$ setup_c_server.sh mode guarded
+2026-10-24 00:06:41 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-24 00:06:41 C$ setup_c_server.sh probe-drop 0
+2026-10-24 00:06:41 B$ setup_b_lb.sh mode none
+=== 2026-10-24 00:06:46  tcase/1.1.sh
+2026-10-24 00:06:46 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="7"
+declare -- REPS_TEST2="7"
+declare -- REPS_TEST3="7"
+declare -- REPS_HTTP="7"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-24 00:06:52 B$ setup_b_lb.sh mode ipvs
+2026-10-24 00:06:52 C$ setup_c_server.sh mode guarded
+2026-10-24 00:06:53 B$ setup_b_lb.sh mode nft
+2026-10-24 00:06:53 C$ setup_c_server.sh mode nat
+2026-10-24 00:06:53 B$ setup_b_lb.sh mode ipt
+2026-10-24 00:06:54 C$ setup_c_server.sh mode nat
+2026-10-24 00:06:54 B$ setup_b_lb.sh mode nginx
+2026-10-24 00:06:55 C$ setup_c_server.sh mode guarded
+2026-10-24 00:06:55 B$ setup_b_lb.sh mode ipvs
+2026-10-24 00:06:56 C$ setup_c_server.sh mode guarded
+2026-10-24 00:06:56 B$ setup_b_lb.sh mode nft
+2026-10-24 00:06:57 C$ setup_c_server.sh mode nat
+2026-10-24 00:06:57 B$ setup_b_lb.sh mode ipt
+2026-10-24 00:06:57 C$ setup_c_server.sh mode nat
+2026-10-24 00:06:58 B$ setup_b_lb.sh mode nginx
+2026-10-24 00:06:58 C$ setup_c_server.sh mode guarded
+2026-10-24 00:06:59 B$ setup_b_lb.sh mode ipvs
+2026-10-24 00:06:59 C$ setup_c_server.sh mode guarded
+2026-10-24 00:06:59 B$ setup_b_lb.sh mode nft
+2026-10-24 00:07:00 C$ setup_c_server.sh mode nat
+2026-10-24 00:07:00 B$ setup_b_lb.sh mode ipt
+2026-10-24 00:07:01 C$ setup_c_server.sh mode nat
+2026-10-24 00:07:01 B$ setup_b_lb.sh mode nginx
+2026-10-24 00:07:01 C$ setup_c_server.sh mode guarded
+2026-10-24 00:07:02 B$ setup_b_lb.sh mode ipvs
+2026-10-24 00:07:02 C$ setup_c_server.sh mode guarded
+2026-10-24 00:07:03 B$ setup_b_lb.sh mode nft
+2026-10-24 00:07:03 C$ setup_c_server.sh mode nat
+2026-10-24 00:07:04 B$ setup_b_lb.sh mode ipt
+2026-10-24 00:07:04 C$ setup_c_server.sh mode nat
+2026-10-24 00:07:04 B$ setup_b_lb.sh mode nginx
+2026-10-24 00:07:05 C$ setup_c_server.sh mode guarded
+2026-10-24 00:07:05 B$ setup_b_lb.sh mode ipvs
+2026-10-24 00:07:06 C$ setup_c_server.sh mode guarded
+2026-10-24 00:07:06 B$ setup_b_lb.sh mode nft
+2026-10-24 00:07:06 C$ setup_c_server.sh mode nat
+2026-10-24 00:07:07 B$ setup_b_lb.sh mode ipt
+2026-10-24 00:07:07 C$ setup_c_server.sh mode nat
+2026-10-24 00:07:08 B$ setup_b_lb.sh mode nginx
+2026-10-24 00:07:08 C$ setup_c_server.sh mode guarded
+2026-10-24 00:07:08 B$ setup_b_lb.sh mode ipvs
+2026-10-24 00:07:09 C$ setup_c_server.sh mode guarded
+2026-10-24 00:07:09 B$ setup_b_lb.sh mode nft
+2026-10-24 00:07:10 C$ setup_c_server.sh mode nat
+2026-10-24 00:07:10 B$ setup_b_lb.sh mode ipt
+2026-10-24 00:07:10 C$ setup_c_server.sh mode nat
+2026-10-24 00:07:11 B$ setup_b_lb.sh mode nginx
+2026-10-24 00:07:11 C$ setup_c_server.sh mode guarded
+2026-10-24 00:07:12 B$ setup_b_lb.sh mode ipvs
+2026-10-24 00:07:12 C$ setup_c_server.sh mode guarded
+2026-10-24 00:21:46 B$ setup_b_lb.sh mode nft
+2026-10-24 00:21:47 C$ setup_c_server.sh mode nat
+2026-10-24 00:36:21 B$ setup_b_lb.sh mode ipt
+2026-10-24 00:36:21 C$ setup_c_server.sh mode nat
+2026-10-24 00:50:55 B$ setup_b_lb.sh mode nginx
+2026-10-24 00:50:56 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:30 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:30 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-24 01:05:31 C$ setup_c_server.sh probe-drop 0
+2026-10-24 01:05:31 B$ setup_b_lb.sh mode none
+=== 2026-10-24 01:05:36  tcase/1.1.sh
+2026-10-24 01:05:36 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="8"
+declare -- REPS_TEST2="8"
+declare -- REPS_TEST3="8"
+declare -- REPS_HTTP="8"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-24 01:05:43 B$ setup_b_lb.sh mode ipvs
+2026-10-24 01:05:43 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:43 B$ setup_b_lb.sh mode nft
+2026-10-24 01:05:44 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:44 B$ setup_b_lb.sh mode ipt
+2026-10-24 01:05:45 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:45 B$ setup_b_lb.sh mode nginx
+2026-10-24 01:05:46 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:46 B$ setup_b_lb.sh mode ipvs
+2026-10-24 01:05:46 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:47 B$ setup_b_lb.sh mode nft
+2026-10-24 01:05:47 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:48 B$ setup_b_lb.sh mode ipt
+2026-10-24 01:05:48 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:48 B$ setup_b_lb.sh mode nginx
+2026-10-24 01:05:49 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:49 B$ setup_b_lb.sh mode ipvs
+2026-10-24 01:05:50 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:50 B$ setup_b_lb.sh mode nft
+2026-10-24 01:05:50 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:51 B$ setup_b_lb.sh mode ipt
+2026-10-24 01:05:51 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:52 B$ setup_b_lb.sh mode nginx
+2026-10-24 01:05:52 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:53 B$ setup_b_lb.sh mode ipvs
+2026-10-24 01:05:53 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:53 B$ setup_b_lb.sh mode nft
+2026-10-24 01:05:54 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:54 B$ setup_b_lb.sh mode ipt
+2026-10-24 01:05:55 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:55 B$ setup_b_lb.sh mode nginx
+2026-10-24 01:05:55 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:56 B$ setup_b_lb.sh mode ipvs
+2026-10-24 01:05:56 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:57 B$ setup_b_lb.sh mode nft
+2026-10-24 01:05:57 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:58 B$ setup_b_lb.sh mode ipt
+2026-10-24 01:05:58 C$ setup_c_server.sh mode nat
+2026-10-24 01:05:58 B$ setup_b_lb.sh mode nginx
+2026-10-24 01:05:59 C$ setup_c_server.sh mode guarded
+2026-10-24 01:05:59 B$ setup_b_lb.sh mode ipvs
+2026-10-24 01:06:00 C$ setup_c_server.sh mode guarded
+2026-10-24 01:06:00 B$ setup_b_lb.sh mode nft
+2026-10-24 01:06:00 C$ setup_c_server.sh mode nat
+2026-10-24 01:06:01 B$ setup_b_lb.sh mode ipt
+2026-10-24 01:06:01 C$ setup_c_server.sh mode nat
+2026-10-24 01:06:01 B$ setup_b_lb.sh mode nginx
+2026-10-24 01:06:02 C$ setup_c_server.sh mode guarded
+2026-10-24 01:06:02 B$ setup_b_lb.sh mode ipvs
+2026-10-24 01:06:03 C$ setup_c_server.sh mode guarded
+2026-10-24 01:06:03 B$ setup_b_lb.sh mode nft
+2026-10-24 01:06:03 C$ setup_c_server.sh mode nat
+2026-10-24 01:06:04 B$ setup_b_lb.sh mode ipt
+2026-10-24 01:06:04 C$ setup_c_server.sh mode nat
+2026-10-24 01:06:05 B$ setup_b_lb.sh mode nginx
+2026-10-24 01:06:05 C$ setup_c_server.sh mode guarded
+2026-10-24 01:06:06 B$ setup_b_lb.sh mode ipvs
+2026-10-24 01:06:06 C$ setup_c_server.sh mode guarded
+2026-10-24 01:20:41 B$ setup_b_lb.sh mode nft
+2026-10-24 01:20:41 C$ setup_c_server.sh mode nat
+2026-10-24 01:35:16 B$ setup_b_lb.sh mode ipt
+2026-10-24 01:35:16 C$ setup_c_server.sh mode nat
+2026-10-24 01:49:50 B$ setup_b_lb.sh mode nginx
+2026-10-24 01:49:51 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:25 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:25 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-24 02:04:25 C$ setup_c_server.sh probe-drop 0
+2026-10-24 02:04:26 B$ setup_b_lb.sh mode none
+=== 2026-10-24 02:04:32  tcase/1.1.sh
+2026-10-24 02:04:32 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="9"
+declare -- REPS_TEST2="9"
+declare -- REPS_TEST3="9"
+declare -- REPS_HTTP="9"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-24 02:04:39 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:04:39 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:39 B$ setup_b_lb.sh mode nft
+2026-10-24 02:04:40 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:40 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:04:41 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:41 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:04:42 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:42 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:04:43 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:43 B$ setup_b_lb.sh mode nft
+2026-10-24 02:04:43 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:44 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:04:44 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:45 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:04:45 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:45 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:04:46 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:46 B$ setup_b_lb.sh mode nft
+2026-10-24 02:04:47 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:47 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:04:47 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:48 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:04:48 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:49 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:04:49 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:50 B$ setup_b_lb.sh mode nft
+2026-10-24 02:04:50 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:50 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:04:51 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:51 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:04:52 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:52 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:04:53 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:53 B$ setup_b_lb.sh mode nft
+2026-10-24 02:04:53 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:54 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:04:54 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:55 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:04:55 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:55 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:04:56 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:56 B$ setup_b_lb.sh mode nft
+2026-10-24 02:04:57 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:57 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:04:57 C$ setup_c_server.sh mode nat
+2026-10-24 02:04:58 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:04:58 C$ setup_c_server.sh mode guarded
+2026-10-24 02:04:59 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:04:59 C$ setup_c_server.sh mode guarded
+2026-10-24 02:05:00 B$ setup_b_lb.sh mode nft
+2026-10-24 02:05:00 C$ setup_c_server.sh mode nat
+2026-10-24 02:05:00 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:05:01 C$ setup_c_server.sh mode nat
+2026-10-24 02:05:01 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:05:02 C$ setup_c_server.sh mode guarded
+2026-10-24 02:05:02 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:05:02 C$ setup_c_server.sh mode guarded
+2026-10-24 02:05:03 B$ setup_b_lb.sh mode nft
+2026-10-24 02:05:03 C$ setup_c_server.sh mode nat
+2026-10-24 02:05:04 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:05:04 C$ setup_c_server.sh mode nat
+2026-10-24 02:05:04 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:05:05 C$ setup_c_server.sh mode guarded
+2026-10-24 02:05:05 B$ setup_b_lb.sh mode ipvs
+2026-10-24 02:05:06 C$ setup_c_server.sh mode guarded
+2026-10-24 02:19:40 B$ setup_b_lb.sh mode nft
+2026-10-24 02:19:41 C$ setup_c_server.sh mode nat
+2026-10-24 02:34:15 B$ setup_b_lb.sh mode ipt
+2026-10-24 02:34:15 C$ setup_c_server.sh mode nat
+2026-10-24 02:48:50 B$ setup_b_lb.sh mode nginx
+2026-10-24 02:48:50 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:24 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:25 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-24 03:03:25 C$ setup_c_server.sh probe-drop 0
+2026-10-24 03:03:25 B$ setup_b_lb.sh mode none
+=== 2026-10-24 03:03:32  tcase/1.1.sh
+2026-10-24 03:03:32 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="10"
+declare -- REPS_TEST2="10"
+declare -- REPS_TEST3="10"
+declare -- REPS_HTTP="10"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="ipvs nft ipt nginx"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-24 03:03:39 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:03:40 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:40 B$ setup_b_lb.sh mode nft
+2026-10-24 03:03:41 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:41 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:03:41 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:42 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:03:42 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:43 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:03:43 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:44 B$ setup_b_lb.sh mode nft
+2026-10-24 03:03:44 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:44 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:03:45 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:45 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:03:46 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:46 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:03:47 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:47 B$ setup_b_lb.sh mode nft
+2026-10-24 03:03:48 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:48 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:03:49 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:49 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:03:49 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:50 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:03:50 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:51 B$ setup_b_lb.sh mode nft
+2026-10-24 03:03:51 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:52 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:03:52 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:52 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:03:53 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:53 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:03:54 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:54 B$ setup_b_lb.sh mode nft
+2026-10-24 03:03:55 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:55 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:03:56 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:56 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:03:56 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:57 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:03:57 C$ setup_c_server.sh mode guarded
+2026-10-24 03:03:58 B$ setup_b_lb.sh mode nft
+2026-10-24 03:03:58 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:58 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:03:59 C$ setup_c_server.sh mode nat
+2026-10-24 03:03:59 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:04:00 C$ setup_c_server.sh mode guarded
+2026-10-24 03:04:00 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:04:00 C$ setup_c_server.sh mode guarded
+2026-10-24 03:04:01 B$ setup_b_lb.sh mode nft
+2026-10-24 03:04:01 C$ setup_c_server.sh mode nat
+2026-10-24 03:04:02 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:04:02 C$ setup_c_server.sh mode nat
+2026-10-24 03:04:03 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:04:03 C$ setup_c_server.sh mode guarded
+2026-10-24 03:04:03 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:04:04 C$ setup_c_server.sh mode guarded
+2026-10-24 03:04:04 B$ setup_b_lb.sh mode nft
+2026-10-24 03:04:05 C$ setup_c_server.sh mode nat
+2026-10-24 03:04:05 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:04:06 C$ setup_c_server.sh mode nat
+2026-10-24 03:04:06 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:04:06 C$ setup_c_server.sh mode guarded
+2026-10-24 03:04:07 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:04:07 C$ setup_c_server.sh mode guarded
+2026-10-24 03:04:07 B$ setup_b_lb.sh mode nft
+2026-10-24 03:04:08 C$ setup_c_server.sh mode nat
+2026-10-24 03:04:08 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:04:09 C$ setup_c_server.sh mode nat
+2026-10-24 03:04:09 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:04:10 C$ setup_c_server.sh mode guarded
+2026-10-24 03:04:10 B$ setup_b_lb.sh mode ipvs
+2026-10-24 03:04:10 C$ setup_c_server.sh mode guarded
+2026-10-24 03:18:45 B$ setup_b_lb.sh mode nft
+2026-10-24 03:18:46 C$ setup_c_server.sh mode nat
+2026-10-24 03:33:20 B$ setup_b_lb.sh mode ipt
+2026-10-24 03:33:20 C$ setup_c_server.sh mode nat
+2026-10-24 03:47:54 B$ setup_b_lb.sh mode nginx
+2026-10-24 03:47:55 C$ setup_c_server.sh mode guarded
+2026-10-24 04:02:29 C$ setup_c_server.sh mode guarded
+2026-10-24 04:02:29 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-24 04:02:29 C$ setup_c_server.sh probe-drop 0
+2026-10-24 04:02:30 B$ setup_b_lb.sh mode none
+=== 2026-10-24 04:26:31  tcase/1.1.sh
+2026-10-24 04:26:31 A$ ip route replace 192.168.100.100/32 dev eno1 mtu lock 1480
+== kernel
+6.8.0-142-generic
+== driver
+driver: e1000e
+version: 6.8.0-142-generic
+firmware-version: 0.5-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+== offload
+Features for eno1:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off [fixed]
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: off [fixed]
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: on
+highdma: on [fixed]
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-lockless: off [fixed]
+netns-local: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+tx-gso-list: off [fixed]
+fcoe-mtu: off [fixed]
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off
+rx-all: off
+tx-vlan-stag-hw-insert: off [fixed]
+rx-vlan-stag-hw-parse: off [fixed]
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+== channels
+netlink error: Operation not supported
+== rings
+Ring parameters for eno1:
+Pre-set maximums:
+RX:			4096
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			4096
+TX push buff len:	n/a
+Current hardware settings:
+RX:			256
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			256
+RX Buf Len:		n/a
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== rx-flow-hash
+UDP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+
+TCP over IPV4 flows use these fields for computing Hash flow key:
+IP SA
+IP DA
+L4 bytes 0 & 1 [TCP/UDP src port]
+L4 bytes 2 & 3 [TCP/UDP dst port]
+
+== mtu
+lo: 65536
+enp2s0: 1500
+eno1: 1500
+enx00606e3005a6: 1500
+== conntrack
+== bpf maps
+2: prog_array  name hid_jmp_table  flags 0x0
+	key 4B  value 4B  max_entries 1024  memlock 8576B
+== repo
+9d6da0a52b4e35dd425d5c2de92c06ffa2b1cf77
+== tools
+wrk2: wrk 4.0.0 [epoll] Copyright (C) 2012 Will Glozer
+h2load: h2load nghttp2/1.59.0
+iperf: iperf version 2.1.9 (14 March 2023) pthreads
+hping3: hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+tcpreplay: tcpreplay version: 4.4.4 (build git:v4.4.4) (debug)
+nginx: nginx: invalid option: "-"
+nft: nftables v1.0.9 (Old Doc Yak #3)
+iptables-legacy: iptables v1.8.10 (legacy)
+bpftrace: bpftrace v0.20.2
+192.168.100.100 dev eno1 src 192.168.100.10 uid 0 
+    cache mtu lock 1480 
+== settings  HTTP_TOOL=wrk2 RAW_TOOL=hping3 RESUME=1
+declare -x DURATION="60"
+declare -- HTTP_DURATION="40"
+declare -- HTTP_DURATION_DYNAMIC="60"
+declare -- IDLE_DURATION="10"
+declare -- REPS_UDP="3"
+declare -- REPS_TEST2="3"
+declare -- REPS_TEST3="3"
+declare -- REPS_HTTP="3"
+declare -- SETTLE="1"
+declare -- PPS_LADDER="50000 100000 250000 500000 1000000"
+declare -- SIZES="64 512 1024 1400"
+declare -- SIZE_SWEEP_PPS="50000"
+declare -- STRESS_PPS=""
+declare -- PKTGEN_THREADS="2"
+declare -- SRC_PER_THREAD="125"
+declare -- EST_PORTS="4"
+declare -- NEW_PORTS="64511"
+declare -- CONNS="128"
+declare -- HTTP_THREADS="4"
+declare -- SAT_RATE="2000000"
+declare -- STREAMS="16"
+declare -- WEB_FILES="1k 10k 100k 1m mix"
+declare -x TEST1_MODES="xdp"
+declare -- TEST12_LEVELS="75"
+declare -- LAT_RATE="1000"
+declare -- VIP_COUNTS="1 10 100 1000"
+declare -- TEST2_PPS="40000"
+declare -- TEST3_PPS="500000 100000"
+declare -- FRAG_TOTAL_PPS="100000"
+declare -- FRAG_PERCENTS="10 20 50 70 90"
+declare -- PMTU_PPS="50000"
+declare -- FLOOD_RATE="100000"
+declare -- FRAG_FLOW_RATE="1000"
+declare -- TEST4_VARIANTS="xdp:ecmp xdp:wcmp xdp:awfd4"
+declare -- TEST4_LEVELS="50 75 90"
+declare -- TEST4_SAT_REPS="1"
+declare -A QUOTA=([balanced]="30% 30% 30%" [oneslow]="40% 40% 10%" [unequal]="100% 50% 25%" [equal]="100% 100% 100%" [dynamic_after]="30% 30% 10%" [skewed]="60% 20% 10%" )
+declare -- TEST4_SCENARIOS="balanced skewed oneslow dynamic_after"
+declare -- VIP_MTU="1480"
+== ค่าจริง  A eno1 192.168.100.10  B enp1s0f0 192.168.100.20 6c:92:bf:61:67:4e  C eno1 192.168.100.30 a4:bb:6d:43:6a:a8
+   VIP 192.168.100.100  backend 192.168.201.2 192.168.202.2 192.168.203.2
+2026-10-24 04:26:34 B$ setup_b_lb.sh mode xdp
+2026-10-24 04:26:34 C$ setup_c_server.sh mode guarded
+2026-10-24 04:26:34 B$ setup_b_lb.sh mode xdp
+2026-10-24 04:26:35 C$ setup_c_server.sh mode guarded
+2026-10-24 04:26:35 B$ setup_b_lb.sh mode xdp
+2026-10-24 04:26:35 C$ setup_c_server.sh mode guarded
+2026-10-24 04:27:42 C$ setup_c_server.sh mode guarded
+2026-10-24 04:27:42 C$ setup_c_server.sh quota 100% 100% 100%
+2026-10-24 04:27:43 C$ setup_c_server.sh probe-drop 0
+2026-10-24 04:27:43 B$ setup_b_lb.sh mode xdp

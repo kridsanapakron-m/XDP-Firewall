@@ -1,0 +1,12 @@
+ผลจาก results/20261018/3.4   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 3.6 s (median 3.5 s, n = 29)
+
+ข้อ 3.4  PMTU (DF)  x = ที่สั่ง, y = ที่ส่งจริง, z = 1470 B: ถึง backend / 1490 B: ICMP frag-needed
+  ip_size    pps          x              y      y_pct              z        z_pct   icmp_ratio  xdp_ns   n  cv%(z_pct)
+     1470  50000  1000000±0   613592±32860   61.4±3.3   613600±32860  100.00±0.00  0.000±0.000   318±3  10         0.0
+     1490  50000  1000000±0  616618±52455!  61.7±5.2!  616625±52453!  100.00±0.00  1.000±0.000   351±8  10         0.0
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/3.4/runs.csv และ results/20261018/3.4/summary.csv

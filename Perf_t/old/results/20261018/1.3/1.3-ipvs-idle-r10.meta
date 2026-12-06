@@ -1,0 +1,14 @@
+case=1.3-ipvs-idle
+rep=10
+seq=111
+kind=idle
+test=1.3
+mode=ipvs
+b_mode=ipvs
+b_vips=-
+b_bpf_stats=0
+b_conntrack=0
+b_ipvs_conn=0
+t_start_ns=1785711767260657071
+gap_ms=4205
+t_end_ns=1785711777268487482

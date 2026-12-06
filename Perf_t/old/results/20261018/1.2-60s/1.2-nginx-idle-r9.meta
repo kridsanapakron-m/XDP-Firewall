@@ -1,0 +1,15 @@
+case=1.2-nginx-idle
+rep=9
+seq=241
+kind=idle
+test=1.2
+mode=nginx
+b_algo=ecmp
+b_mode=nginx
+b_vips=-
+b_bpf_stats=0
+b_conntrack=0
+b_ipvs_conn=0
+t_start_ns=1792882575733780737
+gap_ms=3934
+t_end_ns=1792882585741496757

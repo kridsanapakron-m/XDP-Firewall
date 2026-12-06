@@ -1,0 +1,5 @@
+apiVersion: 1
+providers:
+  - name: lb
+    type: file
+    options: {path: /opt/monitor/dashboards}

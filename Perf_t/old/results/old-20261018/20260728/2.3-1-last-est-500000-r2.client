@@ -1,0 +1,39 @@
+# command: pktgen dst_mac=6c:92:bf:61:67:4e dst=10.100.0.1 dst_count=1 size=64 pps=500000 seconds=20 ports=1000
+pgset kpktgend_0: add_device eno1@0
+pgset eno1@0: count 5000000
+pgset eno1@0: clone_skb 0
+pgset eno1@0: pkt_size 60
+pgset eno1@0: ratep 250000
+pgset eno1@0: dst_mac 6c:92:bf:61:67:4e
+pgset eno1@0: dst_min 10.100.0.1
+pgset eno1@0: dst_max 10.100.0.1
+pgset eno1@0: src_min 10.200.0.1
+pgset eno1@0: src_max 10.200.0.125
+pgset eno1@0: udp_dst_min 8080
+pgset eno1@0: udp_dst_max 8080
+pgset eno1@0: udp_src_min 1024
+pgset eno1@0: udp_src_max 2024
+pgset eno1@0: queue_map_min 0
+pgset eno1@0: queue_map_max 0
+pgset kpktgend_1: add_device eno1@1
+pgset eno1@1: count 5000000
+pgset eno1@1: clone_skb 0
+pgset eno1@1: pkt_size 60
+pgset eno1@1: ratep 250000
+pgset eno1@1: dst_mac 6c:92:bf:61:67:4e
+pgset eno1@1: dst_min 10.100.0.1
+pgset eno1@1: dst_max 10.100.0.1
+pgset eno1@1: src_min 10.200.0.126
+pgset eno1@1: src_max 10.200.0.250
+pgset eno1@1: udp_dst_min 8080
+pgset eno1@1: udp_dst_max 8080
+pgset eno1@1: udp_src_min 1024
+pgset eno1@1: udp_src_max 2024
+pgset eno1@1: queue_map_min 1
+pgset eno1@1: queue_map_max 1
+pgset pgctrl: start
+Result: OK: 20000008(c4677704+d15322303) usec, 5000000 (60byte,0frags)
+  249999pps 119Mb/sec (119999520bps) errors: 0
+Result: OK: 20000029(c4716028+d15284000) usec, 5000000 (60byte,0frags)
+  249999pps 119Mb/sec (119999520bps) errors: 0
+traffic: tool=pktgen kind=whole sent=10000000 target_pps=500000 achieved_pps=499998 tuples=2000

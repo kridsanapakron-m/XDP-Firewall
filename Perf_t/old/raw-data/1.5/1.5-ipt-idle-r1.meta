@@ -1,0 +1,14 @@
+case=1.5-ipt-idle
+rep=1
+seq=29
+kind=idle
+test=1.5
+mode=ipt
+b_algo=ecmp
+b_mode=ipt
+b_vips=-
+b_bpf_stats=0
+b_conntrack=1
+b_ipvs_conn=0
+t_start_ns=1792902277265757612
+t_end_ns=1792902337273132616

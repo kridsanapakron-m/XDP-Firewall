@@ -1,0 +1,16 @@
+case=1.4-direct
+rep=7
+seq=13
+test=1.4
+mode=direct
+workload=web-1k
+rate=1000
+http_tool=wrk2
+conns=128
+http_threads=4
+keepalive_reqs=100
+http_duration=60
+b_mode=none
+t_start_ns=1792871879091679600
+gap_ms=2771
+t_end_ns=1792871939130376913

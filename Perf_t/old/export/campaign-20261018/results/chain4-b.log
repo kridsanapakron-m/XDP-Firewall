@@ -1,0 +1,87 @@
+2026-10-20 14:47:00 == chain: รอให้ครบ 30 นาทีหลัง 3a
+2026-10-20 15:04:42 == chain: health ok
+2026-10-20 15:04:43 == chain: health ok
+2026-10-20 15:04:43 == chain: เริ่ม 3b (4.2: xdp:ecmp xdp:wcmp xdp:awfd4)
+2026-10-20 16:12:55 == chain: จบ 3b
+2026-10-20 16:12:56 == chain: health ok
+2026-10-20 16:12:56 == chain: พัก 30 นาที
+2026-10-20 16:42:56 == chain: health ok
+2026-10-20 16:42:56 == chain: เริ่ม 3c (4.3: xdp:ecmp xdp:wcmp xdp:awfd4)
+2026-10-20 17:51:09 == chain: จบ 3c
+2026-10-20 17:51:09 == chain: health ok
+2026-10-20 17:51:09 == chain: พัก 30 นาที
+2026-10-20 18:21:10 == chain: health ok
+2026-10-20 18:21:10 == chain: เริ่ม 3d (4.4: xdp:ecmp xdp:wcmp)
+2026-10-20 19:32:17 == chain: จบ 3d
+2026-10-20 19:32:17 == chain: health ok
+2026-10-20 19:32:17 == chain: พัก 30 นาที
+2026-10-20 20:02:18 == chain: health ok
+2026-10-20 20:02:18 == chain: เริ่ม 3e (4.4: xdp:awfd4)
+2026-10-20 20:37:37 == chain: จบ 3e
+2026-10-20 20:37:38 == chain: health ok
+2026-10-20 20:37:38 == chain: พัก 30 นาที
+2026-10-20 21:07:38 == chain: health ok
+2026-10-20 21:07:38 == chain: เริ่ม p2 (4.2: ipvs:rr ipvs:wlc nft:rr ipt:rr nginx:least_conn haproxy:leastconn)
+2026-10-20 21:12:13 == chain: จบ p2
+2026-10-20 21:12:14 == chain: health ok
+2026-10-20 21:12:14 == chain: พัก 30 นาที
+2026-10-20 21:42:14 == chain: health ok
+2026-10-20 21:42:14 == chain: เริ่ม 4a (4.1: ipvs:rr ipvs:wlc)
+2026-10-20 22:27:43 == chain: จบ 4a
+2026-10-20 22:27:43 == chain: health ok
+2026-10-20 22:27:43 == chain: พัก 30 นาที
+2026-10-20 22:57:44 == chain: health ok
+2026-10-20 22:57:44 == chain: เริ่ม 4b (4.1: nft:rr ipt:rr)
+2026-10-20 23:43:10 == chain: จบ 4b
+2026-10-20 23:43:10 == chain: health ok
+2026-10-20 23:43:10 == chain: พัก 30 นาที
+2026-10-21 00:13:11 == chain: health ok
+2026-10-21 00:13:11 == chain: เริ่ม 4c (4.1: nginx:least_conn haproxy:leastconn)
+2026-10-21 00:58:41 == chain: จบ 4c
+2026-10-21 00:58:41 == chain: health ok
+2026-10-21 00:58:41 == chain: พัก 30 นาที
+2026-10-21 01:28:42 == chain: health ok
+2026-10-21 01:28:42 == chain: เริ่ม 4d (4.2: ipvs:rr ipvs:wlc)
+2026-10-21 02:14:10 == chain: จบ 4d
+2026-10-21 02:14:10 == chain: health ok
+2026-10-21 02:14:10 == chain: พัก 30 นาที
+2026-10-21 02:44:11 == chain: health ok
+2026-10-21 02:44:11 == chain: เริ่ม 4e (4.2: nft:rr ipt:rr)
+2026-10-21 03:29:37 == chain: จบ 4e
+2026-10-21 03:29:37 == chain: health ok
+2026-10-21 03:29:37 == chain: พัก 30 นาที
+2026-10-21 03:59:38 == chain: health ok
+2026-10-21 03:59:38 == chain: เริ่ม 4f (4.2: nginx:least_conn haproxy:leastconn)
+2026-10-21 04:45:07 == chain: จบ 4f
+2026-10-21 04:45:08 == chain: health ok
+2026-10-21 04:45:08 == chain: พัก 30 นาที
+2026-10-21 05:15:08 == chain: health ok
+2026-10-21 05:15:08 == chain: เริ่ม 4g (4.3: ipvs:rr ipvs:wlc)
+2026-10-21 06:00:37 == chain: จบ 4g
+2026-10-21 06:00:37 == chain: health ok
+2026-10-21 06:00:37 == chain: พัก 30 นาที
+2026-10-21 06:30:38 == chain: health ok
+2026-10-21 06:30:38 == chain: เริ่ม 4h (4.3: nft:rr ipt:rr)
+2026-10-21 07:16:03 == chain: จบ 4h
+2026-10-21 07:16:04 == chain: health ok
+2026-10-21 07:16:04 == chain: พัก 30 นาที
+2026-10-21 07:46:04 == chain: health ok
+2026-10-21 07:46:04 == chain: เริ่ม 4i (4.3: nginx:least_conn haproxy:leastconn)
+2026-10-21 08:31:34 == chain: จบ 4i
+2026-10-21 08:31:34 == chain: health ok
+2026-10-21 08:31:34 == chain: พัก 30 นาที
+2026-10-21 09:01:35 == chain: health ok
+2026-10-21 09:01:35 == chain: เริ่ม 4j (4.4: ipvs:rr ipvs:wlc)
+2026-10-21 10:12:36 == chain: จบ 4j
+2026-10-21 10:12:36 == chain: health ok
+2026-10-21 10:12:36 == chain: พัก 30 นาที
+2026-10-21 10:42:37 == chain: health ok
+2026-10-21 10:42:37 == chain: เริ่ม 4k (4.4: nft:rr ipt:rr)
+2026-10-21 11:55:47 == chain: จบ 4k
+2026-10-21 11:55:47 == chain: health ok
+2026-10-21 11:55:47 == chain: พัก 30 นาที
+2026-10-21 12:25:48 == chain: health ok
+2026-10-21 12:25:48 == chain: เริ่ม 4l (4.4: nginx:least_conn haproxy:leastconn)
+2026-10-21 13:36:10 == chain: จบ 4l
+2026-10-21 13:36:10 == chain: health ok
+2026-10-21 13:36:10 == chain: จบ 3b ถึง 4l

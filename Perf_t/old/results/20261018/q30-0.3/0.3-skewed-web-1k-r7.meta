@@ -1,0 +1,16 @@
+case=0.3-skewed-web-1k
+rep=7
+seq=26
+test=0.3
+scenario=skewed
+workload=web-1k
+level=sat
+http_tool=wrk2
+conns=128
+http_threads=4
+keepalive_reqs=100
+http_duration=40
+b_mode=none
+t_start_ns=1792500803374202420
+gap_ms=3346
+t_end_ns=1792500843407498014

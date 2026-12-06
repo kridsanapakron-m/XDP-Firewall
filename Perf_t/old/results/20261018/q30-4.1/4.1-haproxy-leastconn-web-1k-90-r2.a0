@@ -1,0 +1,10 @@
+nic_rx_packets=3976565362
+nic_tx_packets=15048374671
+nic_rx_bytes=3155005824225
+nic_tx_bytes=2038626655472
+nic_rx_dropped=0
+nic_tx_dropped=0
+nic_rx_missed_errors=170
+ethS_rx_no_buffer_count=700077
+ethS_rx_missed_errors=170
+time_ns=1792542169084749316

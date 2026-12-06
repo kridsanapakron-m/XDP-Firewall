@@ -1,0 +1,20 @@
+ผลจาก /root/XDP-Firewall/Perf_t/results/20261018/3.5   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 14.0 s (median 15.1 s, n = 109)
+
+ข้อ 3.5  จำนวน fragment ต่อ datagram (fragment handling เปิด, packet/s เท่ากันทุก N)
+  frags     pps     dps  frag_dps  frag_delivery_pct  frag_miss   cpu_cores  cpu_ns_per_pkt  cpu_ns_per_datagram   n  cv%(cpu_ns_per_pkt)
+      1  100000  100000  100000±0              100±0        0±0   0.05±0.00           596±1                596±1  10                  0.3
+      2  100000   50000   50000±0              100±0        0±0  0.07±0.01!        760±100!            1519±200!  10                 18.4
+      3  100000   33333   33333±0              100±0        0±0   0.06±0.00           666±3               1998±9  10                  0.6
+      4  100000   25000   25000±0              100±0        0±0   0.06±0.00           649±2               2594±7  10                  0.4
+      5  100000   20000   20000±0              100±0        0±0   0.06±0.00           640±3              3200±16  10                  0.7
+      6  100000   16666   16666±0              100±0        0±0   0.06±0.00           632±2              3793±12  10                  0.5
+      7  100000   14285   14285±0              100±0        0±0   0.06±0.00           628±3              4396±20  10                  0.6
+      8  100000   12500   12500±0              100±0        0±0   0.06±0.00           625±4              4997±33  10                  0.9
+      9  100000   11111   11111±0              100±0        0±0   0.06±0.00         648±62!            5834±557!  10                 13.4
+     10  100000   10000   10000±0              100±0        0±0   0.06±0.00           619±2              6193±21  10                  0.5
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน /root/XDP-Firewall/Perf_t/results/20261018/3.5/runs.csv และ /root/XDP-Firewall/Perf_t/results/20261018/3.5/summary.csv

@@ -1,0 +1,15 @@
+ผลจาก /root/XDP-Firewall/Perf_t/results/20261018/3.3   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 4.2 s (median 4.3 s, n = 59)
+
+ข้อ 3.3  fragment ปนกับ UDP ปกติ  x = datagram ที่สั่ง hping3, y = ที่ hping3 ส่งจริง, z = backend ประกอบได้  frag_share_pct = สัดส่วน fragment จริง
+  frag_pct     pps         x              y      y_pct              z         z_pct  frag_share_pct    frag_miss  xdp_ns      loss_lb   n  cv%(z_pct)
+        10  100000  100000±0     85941±2104   85.9±2.1     85940±2104   100.00±0.00         8.7±0.2          0±0   344±5  0.004±0.000  10         0.0
+        20  100000  200000±0     183073±399   91.5±0.2  164737±41406!  90.00±22.62!        18.6±0.0  18328±41457   360±5  0.936±2.108  10        35.1
+        50  100000  500000±0    397513±8438   79.5±1.7   387958±22011    97.62±5.36        44.3±0.5          0±0   390±3  0.004±0.000  10         7.7
+        70  100000  700000±0    538354±2798   76.9±0.4    538272±2806    99.98±0.01        64.2±0.1          0±0   409±3  0.005±0.000  10         0.0
+        90  100000  900000±0  585042±50786!  65.0±5.6!  585039±50783!   100.00±0.00        85.3±1.1          0±0   433±2  0.006±0.000  10         0.0
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน /root/XDP-Firewall/Perf_t/results/20261018/3.3/runs.csv และ /root/XDP-Firewall/Perf_t/results/20261018/3.3/summary.csv

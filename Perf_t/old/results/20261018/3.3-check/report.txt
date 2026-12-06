@@ -1,0 +1,18 @@
+ผลจาก results/20261018/3.3-check   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 5.0 s (median 5.8 s, n = 5)
+
+ข้อ 3.3  fragment อย่างเดียว ปิด/เปิด fragment handling (2 ชิ้นต่อ datagram)  frag_delivery_pct = % datagram ที่ backend ประกอบได้
+  fragment     dps      pps  frag_dps  frag_delivery_pct  cpu_cores  cpu_hot_pct  cpu_ns_per_pkt  cpu_ns_per_datagram  n  cv%(cpu_cores)
+       off   50000   100000     50000                  0       0.18           16            1855                 3710  1               -
+       off  500000  1000000         -                  -          -            -               -                    -  0               -
+        on   50000   100000     50000                100       0.07            7             816                 1632  1               -
+        on  500000  1000000         -                  -          -            -               -                    -  0               -
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+รอบที่ไม่เอามาเฉลี่ย (2 รอบ):
+  3.3-off-500000-r1: invalid=rate
+  3.3-on-500000-r1: invalid=rate
+
+เขียน results/20261018/3.3-check/runs.csv และ results/20261018/3.3-check/summary.csv

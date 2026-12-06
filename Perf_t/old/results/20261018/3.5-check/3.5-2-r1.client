@@ -1,0 +1,13 @@
+# command: frag 2 500000 10
+# tcpreplay -i eno1 -K --pps=500000 --duration=10 --loop=0 results/20261018/3.5-check/frag2.pcap
+File Cache is enabled
+Actual: 5000001 packets (450000090 bytes) sent in 10.00 seconds
+Rated: 45000004.4 Bps, 360.00 Mbps, 500000.04 pps
+Flows: 1001 flows, 100.09 fps, 32768 unique flow packets, 0 unique non-flow packets
+Statistics for network device: eno1
+	Successful packets:        5000001
+	Failed packets:            0
+	Truncated packets:         0
+	Retried packets (ENOBUFS): 0
+	Retried packets (EAGAIN):  0
+traffic: tool=tcpreplay kind=frag sent=2500000 packets=5000001 target_pps=250000 achieved_pps=250000

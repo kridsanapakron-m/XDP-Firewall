@@ -1,0 +1,14 @@
+cpu_busy=581983
+cpu_total=6701921
+cpu_softirq=169470
+clk_tck=100
+nic_rx_packets=327177428
+nic_tx_packets=953630252
+nic_rx_bytes=344181501072
+nic_tx_bytes=123414910565
+nic_rx_dropped=0
+nic_tx_dropped=0
+nic_rx_missed_errors=158
+ethS_rx_no_buffer_count=5137
+ethS_rx_missed_errors=158
+time_ns=1785259507819956977

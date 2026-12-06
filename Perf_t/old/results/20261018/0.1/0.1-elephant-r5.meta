@@ -1,0 +1,17 @@
+case=0.1-elephant
+rep=5
+seq=34
+test=0.1
+scenario=equal
+workload=elephant
+level=sat
+streams=16
+http_tool=wrk2
+conns=128
+http_threads=4
+keepalive_reqs=100
+http_duration=40
+b_mode=none
+t_start_ns=1785601438477006628
+gap_ms=3061
+t_end_ns=1785601478632994466

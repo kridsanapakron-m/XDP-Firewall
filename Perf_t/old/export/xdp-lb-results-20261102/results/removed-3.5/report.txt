@@ -1,0 +1,11 @@
+ผลจาก results/20261018/3.5   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 3.3 s (median 3.2 s, n = 19)
+
+ข้อ 3.5  frag cache ถูกท่วม: flow ปกติระหว่าง flood source สุ่ม
+  flood_rate  frag_flow_rate  b_frag_cache_map_max  b_frag_timeout_s  flood_dps  frag_delivery_pct      frag_hit  frag_miss  frag_store_failed    lb_cores  xdp_ns   n  cv%(frag_delivery_pct)
+      100000            1000                 65536                30  53790±318           99.9±0.1  1096683±6365        0±0                0±0  0.00±0.00!   640±1  10                     0.1
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/3.5/runs.csv และ results/20261018/3.5/summary.csv

@@ -1,0 +1,15 @@
+# command: flood_mix
+# timeout -s INT -k 5 20 hping3 -q -i u10 --udp -p 8081 -d 40 -m 24 --rand-source 192.168.100.100
+
+--- 192.168.100.100 hping statistic ---
+1080433 packets transmitted, 0 packets received, 100% packet loss
+round-trip min/avg/max = 0.0/0.0/0.0 ms
+HPING 192.168.100.100 (eno1 192.168.100.100): udp mode set, 28 headers + 40 data bytes
+# timeout -s INT -k 5 20 hping3 -q -i u1000 --udp -p 8081 -d 900 -m 504 192.168.100.100
+
+--- 192.168.100.100 hping statistic ---
+19259 packets transmitted, 0 packets received, 100% packet loss
+round-trip min/avg/max = 0.0/0.0/0.0 ms
+HPING 192.168.100.100 (eno1 192.168.100.100): udp mode set, 28 headers + 900 data bytes
+traffic: tool=hping3 kind=flood sent=1080433 target_pps=100000 achieved_pps=53960
+traffic: tool=hping3 kind=frag sent=19259 target_pps=1000 achieved_pps=961

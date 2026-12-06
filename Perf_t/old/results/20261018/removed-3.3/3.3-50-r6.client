@@ -1,0 +1,46 @@
+# command: fragment_mix 50
+pgset kpktgend_0: add_device eno1@0
+pgset eno1@0: count 500000
+pgset eno1@0: clone_skb 0
+pgset eno1@0: pkt_size 60
+pgset eno1@0: ratep 25000
+pgset eno1@0: dst_mac 6c:92:bf:61:67:4e
+pgset eno1@0: dst_min 192.168.100.100
+pgset eno1@0: dst_max 192.168.100.100
+pgset eno1@0: src_min 10.200.0.1
+pgset eno1@0: src_max 10.200.0.125
+pgset eno1@0: udp_dst_min 8080
+pgset eno1@0: udp_dst_max 8080
+pgset eno1@0: udp_src_min 1024
+pgset eno1@0: udp_src_max 1028
+pgset eno1@0: queue_map_min 0
+pgset eno1@0: queue_map_max 0
+pgset kpktgend_1: add_device eno1@1
+pgset eno1@1: count 500000
+pgset eno1@1: clone_skb 0
+pgset eno1@1: pkt_size 60
+pgset eno1@1: ratep 25000
+pgset eno1@1: dst_mac 6c:92:bf:61:67:4e
+pgset eno1@1: dst_min 192.168.100.100
+pgset eno1@1: dst_max 192.168.100.100
+pgset eno1@1: src_min 10.200.0.126
+pgset eno1@1: src_max 10.200.0.250
+pgset eno1@1: udp_dst_min 8080
+pgset eno1@1: udp_dst_max 8080
+pgset eno1@1: udp_src_min 1024
+pgset eno1@1: udp_src_max 1028
+pgset eno1@1: queue_map_min 1
+pgset eno1@1: queue_map_max 1
+pgset pgctrl: start
+# timeout -s INT -k 5 20 hping3 -q -i u40 --udp -p 8081 -d 900 -m 504 192.168.100.100
+
+--- 192.168.100.100 hping statistic ---
+405556 packets transmitted, 0 packets received, 100% packet loss
+round-trip min/avg/max = 0.0/0.0/0.0 ms
+HPING 192.168.100.100 (eno1 192.168.100.100): udp mode set, 28 headers + 900 data bytes
+traffic: tool=hping3 kind=frag sent=405556 target_pps=25000 achieved_pps=20252
+Result: OK: 19999980(c525230+d19474750) usec, 500000 (60byte,0frags)
+  25000pps 12Mb/sec (12000000bps) errors: 0
+Result: OK: 19999935(c512455+d19487480) usec, 500000 (60byte,0frags)
+  25000pps 12Mb/sec (12000000bps) errors: 0
+traffic: tool=pktgen kind=whole sent=1000000 target_pps=50000 achieved_pps=50000 tuples=1000

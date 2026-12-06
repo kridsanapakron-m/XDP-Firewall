@@ -1,0 +1,13 @@
+# command: frag 2 280000 60
+# tcpreplay -i eno1 -K --pps=280000 --duration=60 --loop=0 /root/XDP-Firewall/Perf_t/results/20261018/3.3/frag2.pcap
+File Cache is enabled
+Actual: 16800001 packets (1512000090 bytes) sent in 60.00 seconds
+Rated: 25200001.5 Bps, 201.60 Mbps, 280000.01 pps
+Flows: 1001 flows, 16.68 fps, 32768 unique flow packets, 0 unique non-flow packets
+Statistics for network device: eno1
+	Successful packets:        16800001
+	Failed packets:            0
+	Truncated packets:         0
+	Retried packets (ENOBUFS): 0
+	Retried packets (EAGAIN):  0
+traffic: tool=tcpreplay kind=frag sent=8400000 packets=16800001 target_pps=140000 achieved_pps=140000

@@ -1,0 +1,13 @@
+# command: frag 9 100000 60
+# tcpreplay -i eno1 -K --pps=99999 --duration=60 --loop=0 /root/XDP-Firewall/Perf_t/results/20261018/3.5/frag9.pcap
+File Cache is enabled
+Actual: 5999941 packets (539994690 bytes) sent in 60.00 seconds
+Rated: 8999911.3 Bps, 71.99 Mbps, 99999.01 pps
+Flows: 1001 flows, 16.68 fps, 147456 unique flow packets, 0 unique non-flow packets
+Statistics for network device: eno1
+	Successful packets:        5999941
+	Failed packets:            0
+	Truncated packets:         0
+	Retried packets (ENOBUFS): 0
+	Retried packets (EAGAIN):  0
+traffic: tool=tcpreplay kind=frag sent=666660 packets=5999941 target_pps=11111 achieved_pps=11111

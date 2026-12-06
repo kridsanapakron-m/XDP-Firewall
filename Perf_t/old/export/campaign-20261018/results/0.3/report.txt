@@ -1,0 +1,19 @@
+ผลจาก results/20261018/0.3   ค่า = mean±CI95 (t)   ! = CV > 10%   n = จำนวนรอบที่ใช้   CPU ของ B (mpstat) หักรอบ idle แล้ว
+เวลาเสียต่อรอบเฉลี่ย 3.2 s (median 3.2 s, n = 39)
+
+ข้อ 0  C0: ยิงตรง backend 3 ตัวพร้อมกันแบบ sat
+       scenario  workload        thr   mbps     b1_thr     b2_thr    b3_thr    b1_util    b2_util    b3_util    c_cores     a_cores   error_rate   n  cv%(thr)
+       balanced    web-1k  54341±185  559±2   18303±84   18638±81  17399±42  0.97±0.00  0.97±0.00  0.97±0.00  1.06±0.02   0.83±0.06  0.000±0.000  10       0.5
+         skewed    web-1k  55571±104  572±1   37274±75   12039±26   6259±19  0.98±0.00  0.98±0.00  0.98±0.00  1.15±0.01   0.80±0.03  0.000±0.000  10       0.3
+        oneslow    web-1k  54145±274  557±3  24070±141  24072±126   6003±14  0.97±0.00  0.97±0.00  0.97±0.00  1.06±0.03  0.82±0.09!  0.000±0.000  10       0.7
+  dynamic_after    web-1k  42256±242  435±3  17836±116  18482±132   5937±35  0.98±0.00  0.98±0.00  0.98±0.01  0.83±0.02  1.00±0.10!  0.000±0.000  10       0.8
+  แถว sat = closed-loop ยิงเร็วสุดเท่าที่ระบบตอบทัน อ่านได้เฉพาะ throughput และ CPU  latency ไม่แสดง ("-") เพราะ latency ≈ connection ÷ throughput (Little's law) และ wrk2 วัดเทียบตารางเวลาที่ตามไม่ทัน
+  C0 balanced web-1k: 54341 req/s  goodput 559 Mbit/s
+  C0 dynamic_after web-1k: 42256 req/s  goodput 435 Mbit/s
+  C0 oneslow web-1k: 54145 req/s  goodput 557 Mbit/s
+  C0 skewed web-1k: 55571 req/s  goodput 572 Mbit/s
+
+Ω = throughput ÷ C0 (เฉพาะ sat)   balance = util สูงสุด ÷ util เฉลี่ย   conn_new ควร >> 128 (connection เริ่มต้น)
+b<i>_req_pct = สัดส่วน request ที่ backend i ตอบ (nginx stub_status)   b<i>_throttled_pct = % ของเวลาที่ backend i ใช้ CPU เกิน quota จนถูกหยุด (cgroup)
+
+เขียน results/20261018/0.3/runs.csv และ results/20261018/0.3/summary.csv

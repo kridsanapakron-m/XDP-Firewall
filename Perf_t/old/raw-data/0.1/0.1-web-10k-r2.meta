@@ -1,0 +1,17 @@
+case=0.1-web-10k
+rep=2
+seq=9
+test=0.1
+scenario=equal
+workload=web-10k
+level=sat
+streams=16
+http_tool=wrk2
+conns=128
+http_threads=4
+keepalive_reqs=100
+http_duration=40
+b_mode=none
+t_start_ns=1785600363876324343
+gap_ms=2794
+t_end_ns=1785600403904201131
