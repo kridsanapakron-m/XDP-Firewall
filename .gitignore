@@ -5,6 +5,8 @@ xdp_lb_ctl.c
 *test*
 *.json
 xdp_lb_conf
+xdp_lb_userspace
+xdp_lb_schema.h
 xdp_lb_stats
 .*
 !load_aware/*.sh

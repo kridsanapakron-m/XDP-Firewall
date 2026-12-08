@@ -14,11 +14,9 @@ LDLIBS_CTL := -lbpf
 BPF_OBJECTS := xdp_lb.o xdp_lb_deencap.o
 CTL_BINARY := xdp_lb_ctl
 STATS_BINARY := xdp_lb_stats
-CONF_BINARIES := xdp_lb_conf $(patsubst %.c,%,$(wildcard conf/*/xdp_lb_conf.c))
+USERSPACE_BINARY := xdp_lb_userspace
 
-all: $(BPF_OBJECTS) $(STATS_BINARY) conf
-
-conf: $(CONF_BINARIES)
+all: $(BPF_OBJECTS) $(STATS_BINARY) $(USERSPACE_BINARY)
 
 xdp_lb.o: xdp_lb.c xdp_lb_common.h
 	$(CLANG) $(CFLAGS_BPF) -c xdp_lb.c -o $@
@@ -32,13 +30,16 @@ $(CTL_BINARY): xdp_lb_ctl.c xdp_lb_common.h
 $(STATS_BINARY): xdp_lb_stats.c xdp_lb_common.h
 	$(CC) $(CFLAGS_CTL) xdp_lb_stats.c -o $@ $(LDLIBS_CTL)
 
-$(CONF_BINARIES): %: %.c xdp_lb_conf.h conf/vip_range.h xdp_lb_common.h
-	$(CC) $(CFLAGS_CTL) -I. $< -o $@ $(LDLIBS_CTL)
+xdp_lb_schema.h: xdp_lb_schema.sql
+	(cat $<; printf '\0') | xxd -i > $@
+
+$(USERSPACE_BINARY): xdp_lb_userspace.c xdp_lb_schema.h xdp_lb_common.h
+	$(CC) $(CFLAGS_CTL) xdp_lb_userspace.c -o $@ $(LDLIBS_CTL) -lsqlite3
 
 clean:
-	rm -f $(BPF_OBJECTS) $(CTL_BINARY) $(STATS_BINARY) $(CONF_BINARIES)
+	rm -f $(BPF_OBJECTS) $(CTL_BINARY) $(STATS_BINARY) $(USERSPACE_BINARY) xdp_lb_schema.h
 
-.PHONY: all conf clean
+.PHONY: all clean
 
 # AWFD (load_aware/DESIGN.md)
 AWFD_BINARIES := xdp_lb_awfd xdp_lb_agent load_aware/xdp_lb_awfd_check

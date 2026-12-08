@@ -3,7 +3,6 @@
 #include <bpf/bpf.h>
 #include <poll.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
@@ -11,14 +10,6 @@
 #include "xdp_lb_common.h"
 
 #define MISSED_ROUNDS_LIMIT 3
-
-static const char usage[] =
-    "usage: xdp_lb_awfd [-m max_weight] [-i interval_ms] [-a ewma_pct] [-f floor_pct] [-v]\n"
-    "  -m        largest weight m, 1..16 (default 4, Figure 10)\n"
-    "  -i        polling interval in ms (default 500, Figure 12)\n"
-    "  -a        EWMA weight of the newest U in %, 1..100 (default 100 = no smoothing)\n"
-    "  -f        share of C always counted as available in %, 0..100 (default 0)\n"
-    "  -v        print U, smoothed U and weight of every backend each round\n";
 
 struct probed_backend {
     __be32 address;
@@ -32,9 +23,9 @@ static const char *map_dir = "/sys/fs/bpf/xdp_lb_test/maps";
 static struct probed_backend probed[MAX_BACKEND_SLOTS];
 static size_t probed_count;
 static __u32 max_weight = 4;
-static long long interval_ms = 500;
-static __u32 ewma_pct = 100;
-static __u32 floor_pct;
+static const long long interval_ms = 500;
+static const __u32 ewma_pct = 30;
+static __u32 floor_pct = 25;
 static int verbose;
 
 static long long now_ms(void)
@@ -199,27 +190,13 @@ static void remove_stale_vips(int vip_fd, int awfd_fd)
 
 int main(int argc, char **argv)
 {
-    int option, vip_fd, backend_fd, awfd_fd, sock;
+    int vip_fd, backend_fd, awfd_fd, sock;
 
-    while ((option = getopt(argc, argv, "m:i:a:f:v")) != -1) {
-        if (option == 'm')
-            max_weight = atoi(optarg);
-        else if (option == 'i')
-            interval_ms = atoi(optarg);
-        else if (option == 'a')
-            ewma_pct = atoi(optarg);
-        else if (option == 'f')
-            floor_pct = atoi(optarg);
-        else if (option == 'v')
-            verbose = 1;
-        else
-            break;
-    }
-    if (option != -1 || optind != argc || max_weight < 1 || max_weight > AWFD_MAX_WEIGHT || interval_ms < 1 ||
-        ewma_pct < 1 || ewma_pct > 100 || floor_pct > 100) {
-        fputs(usage, stderr);
+    if (argc > 2 || (argc == 2 && strcmp(argv[1], "-v"))) {
+        fputs("usage: xdp_lb_awfd [-v]\n", stderr);
         return 1;
     }
+    verbose = argc == 2;
 
     vip_fd = open_map("vip_map");
     backend_fd = open_map("backend_map");
