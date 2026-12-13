@@ -12,12 +12,13 @@ CREATE TABLE IF NOT EXISTS device (
     icmp_pmtu INTEGER NOT NULL DEFAULT 0 CHECK (icmp_pmtu IN (0, 1))
 );
 
--- One row per VIP: written to vip_map.
+-- One row per VIP: written to vip_map. mode picks the backend of a new flow.
 CREATE TABLE IF NOT EXISTS service (
     id INTEGER PRIMARY KEY,
     vip TEXT NOT NULL,
     port INTEGER NOT NULL CHECK (port BETWEEN 1 AND 65535),
     protocol TEXT NOT NULL CHECK (protocol IN ('tcp', 'udp')),
+    mode TEXT NOT NULL DEFAULT 'hash' CHECK (mode IN ('hash', 'awfd')),
     UNIQUE (vip, port, protocol)
 );
 

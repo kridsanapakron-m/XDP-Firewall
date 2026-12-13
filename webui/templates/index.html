@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Device</h2>
+<form method="post" action="/device">
+  <label>IP address <input name="ip_address" value="{{ device.ip_address }}" required></label>
+  <label><input type="checkbox" name="fragment_handling" {{ "checked" if device.fragment_handling }}> Fragment handling</label>
+  <label><input type="checkbox" name="icmp_pmtu" {{ "checked" if device.icmp_pmtu }}> ICMP PMTU</label>
+  <button>Apply</button>
+</form>
+
+<h2>VIPs</h2>
+<table>
+  <tr><th>VIP</th><th>Port</th><th>Protocol</th><th>Mode</th><th>Backends</th><th>Run on each backend</th><th></th></tr>
+  {% for service in services %}
+  <tr>
+    <td>{{ service.vip }}</td>
+    <td>{{ service.port }}</td>
+    <td>{{ service.protocol }}</td>
+    <td>{{ service.mode }}</td>
+    <td><pre>{{ service.backends }}</pre></td>
+    <td><code>sudo ip addr replace {{ service.vip }}/32 dev lo</code></td>
+    <td>
+      <a href="/service/{{ service.id }}">Edit</a>
+      <form method="post" action="/service/{{ service.id }}/delete" onsubmit="return confirm('Delete this VIP?')">
+        <button>Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

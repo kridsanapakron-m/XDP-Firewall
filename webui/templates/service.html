@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ "Edit VIP" if request.view_args else "Add VIP" }}</h2>
+<form method="post">
+  <p><label>VIP <input name="vip" value="{{ service.vip }}" required></label></p>
+  <p><label>Port <input name="port" type="number" min="1" max="65535" value="{{ service.port }}" required></label></p>
+  <p><label>Protocol
+    <select name="protocol">
+      {% for name in ["tcp", "udp"] %}
+      <option {{ "selected" if service.protocol == name }}>{{ name }}</option>
+      {% endfor %}
+    </select></label></p>
+  <p><label>Mode
+    <select name="mode">
+      {% for name in ["hash", "awfd"] %}
+      <option {{ "selected" if service.mode == name }}>{{ name }}</option>
+      {% endfor %}
+    </select></label></p>
+  <p><label>Backends, one IP per line<br>
+    <textarea name="backends" rows="8" cols="30" required>{{ service.backends }}</textarea></label></p>
+  <button>Apply</button>
+</form>
+{% endblock %}

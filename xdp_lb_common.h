@@ -19,8 +19,15 @@ struct vip_key {
     __u8 padding;
 };
 
+/* How a VIP picks the backend of a new flow; 0 is the default. Every mode keeps flows in conn_map. */
+enum lb_mode {
+    LB_MODE_HASH = 0, /* find_backend(): flow hash modulo backend_count */
+    LB_MODE_AWFD = 1, /* awfd(): awfd_map classes written by xdp_lb_awfd */
+};
+
 struct vip_value {
     __u32 backend_count;
+    __u32 mode; /* enum lb_mode */
 };
 
 struct backend_key {

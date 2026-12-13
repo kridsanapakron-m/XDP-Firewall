@@ -164,7 +164,43 @@ static __always_inline __u32 fmix32(__u32 hash)
     return hash;
 }
 
-static __always_inline __be32 find_backend(const struct flow_key *flow)
+static __always_inline __u32 find_backend(const struct flow_key *flow, __u32 backend_count)
+{
+    return fmix32(fnv1a_flow_hash(flow)) % backend_count;
+}
+
+static __always_inline __u32 awfd(const struct flow_key *flow, const struct vip_key *vip,
+                                  __u32 backend_count, struct lb_stats *stats)
+{
+    struct awfd_classes *classes;
+    __u32 stage1, stage2, slot, point, class, size, index;
+
+    stage1 = fmix32(fnv1a_flow_hash(flow));
+    stage2 = fmix32(stage1);
+    slot = stage1 % backend_count;
+
+    classes = bpf_map_lookup_elem(&awfd_map, vip);
+    if (classes && classes->weight_sum) {
+        point = stage1 % classes->weight_sum;
+        for (class = 0; class < AWFD_MAX_WEIGHT - 1; class++)
+            if (point < classes->range_end[class])
+                break;
+
+        size = classes->class_size[class];
+        if (size) {
+            index = stage2 % size;
+            barrier_var(index);
+
+            if (index < MAX_BACKENDS_PER_VIP && classes->members[class][index] < backend_count) {
+                slot = classes->members[class][index];
+                stats->awfd_dispatched++;
+            }
+        }
+    }
+    return slot;
+}
+
+static __always_inline __be32 select_backend(const struct flow_key *flow, struct lb_stats *stats)
 {
     struct backend_key key = {
         .vip = {
@@ -180,33 +216,6 @@ static __always_inline __be32 find_backend(const struct flow_key *flow)
     vip = bpf_map_lookup_elem(&vip_map, &key.vip);
     if (!vip)
         return 0;
-
-    backend_count = vip->backend_count;
-    if (backend_count == 0 || backend_count > MAX_BACKENDS_PER_VIP)
-        return 0;
-
-    key.slot = fnv1a_flow_hash(flow) % backend_count;
-    backend = bpf_map_lookup_elem(&backend_map, &key);
-    return backend ? backend->address : 0;
-}
-
-static __always_inline __be32 awfd(const struct flow_key *flow, struct lb_stats *stats)
-{
-    struct backend_key key = {
-        .vip = {
-            .address = flow->destination_address,
-            .port = flow->destination_port,
-            .protocol = flow->protocol,
-        },
-    };
-    struct awfd_classes *classes;
-    struct vip_value *vip;
-    struct backend *backend;
-    __u32 backend_count, stage1, stage2, point, class, size, index;
-
-    vip = bpf_map_lookup_elem(&vip_map, &key.vip);
-    if (!vip)
-        return 0;
     backend_count = vip->backend_count;
     if (backend_count == 0 || backend_count > MAX_BACKENDS_PER_VIP)
         return 0;
@@ -217,28 +226,10 @@ static __always_inline __be32 awfd(const struct flow_key *flow, struct lb_stats 
         return backend->address;
     }
 
-    stage1 = fmix32(fnv1a_flow_hash(flow));
-    stage2 = fmix32(stage1);
-    key.slot = stage1 % backend_count;
-
-    classes = bpf_map_lookup_elem(&awfd_map, &key.vip);
-    if (classes && classes->weight_sum) {
-        point = stage1 % classes->weight_sum;
-        for (class = 0; class < AWFD_MAX_WEIGHT - 1; class++)
-            if (point < classes->range_end[class])
-                break;
-
-        size = classes->class_size[class];
-        if (size) {
-            index = stage2 % size;
-            barrier_var(index);
-
-            if (index < MAX_BACKENDS_PER_VIP && classes->members[class][index] < backend_count) {
-                key.slot = classes->members[class][index];
-                stats->awfd_dispatched++;
-            }
-        }
-    }
+    if (vip->mode == LB_MODE_AWFD)
+        key.slot = awfd(flow, &key.vip, backend_count, stats);
+    else
+        key.slot = find_backend(flow, backend_count);
 
     backend = bpf_map_lookup_elem(&backend_map, &key);
     if (!backend)
@@ -447,7 +438,7 @@ static __always_inline int load_balance(struct xdp_md *ctx, struct lb_stats *sta
     if (kind != PACKET_Normal && !device->fragment_handling_enabled)
         return XDP_PASS;
 
-    backend_address = kind == PACKET_LATER_FRAGMENT ? 0 : awfd(&flow, stats);
+    backend_address = kind == PACKET_LATER_FRAGMENT ? 0 : select_backend(&flow, stats);
     if (kind != PACKET_Normal)
         backend_address = frag_handle(ipv4, kind, backend_address, stats);
     if (!backend_address)

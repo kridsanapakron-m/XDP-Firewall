@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>XDP load balancer</title>
+<style>
+  body { font-family: sans-serif; margin: 2em; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #aaa; padding: 6px 10px; text-align: left; vertical-align: top; }
+  pre { margin: 0; }
+  .message { background: #ffd; border: 1px solid #aaa; padding: 8px; white-space: pre-wrap; }
+</style>
+<h1>XDP load balancer</h1>
+<p><a href="/">Config</a> | <a href="/service">Add VIP</a> | <a href="/history">History</a></p>
+{% for message in get_flashed_messages() %}
+<p class="message">{{ message }}</p>
+{% endfor %}
+{% block body %}{% endblock %}
+</html>

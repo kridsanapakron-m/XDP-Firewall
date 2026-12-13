@@ -152,7 +152,8 @@ static void update_vips(int vip_fd, int backend_fd, int awfd_fd)
     struct backend backend;
 
     for (; !bpf_map_get_next_key(vip_fd, previous, &vip); previous = &vip) {
-        if (bpf_map_lookup_elem(vip_fd, &vip, &value) || value.backend_count > MAX_BACKENDS_PER_VIP)
+        if (bpf_map_lookup_elem(vip_fd, &vip, &value) || value.mode != LB_MODE_AWFD ||
+            value.backend_count > MAX_BACKENDS_PER_VIP)
             continue;
         for (key = (struct backend_key){ .vip = vip }; key.slot < value.backend_count; key.slot++) {
             if (bpf_map_lookup_elem(backend_fd, &key, &backend))
@@ -179,7 +180,7 @@ static void remove_stale_vips(int vip_fd, int awfd_fd)
     struct vip_value value;
 
     while (!bpf_map_get_next_key(awfd_fd, previous, &vip)) {
-        if (bpf_map_lookup_elem(vip_fd, &vip, &value)) {
+        if (bpf_map_lookup_elem(vip_fd, &vip, &value) || value.mode != LB_MODE_AWFD) {
             bpf_map_delete_elem(awfd_fd, &vip);
             continue;
         }

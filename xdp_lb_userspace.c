@@ -1,6 +1,7 @@
 #include <arpa/inet.h>
 #include <errno.h>
 #include <bpf/bpf.h>
+#include <ifaddrs.h>
 #include <sqlite3.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,6 +16,12 @@ static const char *db_dir = "/var/lib/xdp_lb";
 static const char *db_path = "/var/lib/xdp_lb/xdp_lb.db";
 static const char *map_dir = "/sys/fs/bpf/xdp_lb_test/maps";
 
+/* The dummy interface that holds the VIPs, so this host answers ARP for them. */
+#define VIP_DEVICE "xdp_lb0"
+static const char *create_vip_device =
+    "ip link show " VIP_DEVICE " >/dev/null 2>&1 || ip link add " VIP_DEVICE " type dummy"
+    " && ip link set " VIP_DEVICE " up";
+
 /* xdp_lb_schema.sql, embedded as a NUL-terminated string by the Makefile. */
 static const char schema[] = {
 #include "xdp_lb_schema.h"
@@ -22,13 +29,14 @@ static const char schema[] = {
 
 /* Backends take slots in id order; a service without backends is not written. */
 static const char *select_backends =
-    "SELECT vip, port, protocol, address,"
+    "SELECT vip, port, protocol, mode, address,"
     "       row_number() OVER (PARTITION BY service.id ORDER BY backend.id) - 1"
     " FROM service JOIN backend ON backend.service_id = service.id"
     " ORDER BY service.id, backend.id";
 
 struct service {
     struct vip_key key;
+    __u32 mode;
     __u32 count;
     struct backend backends[MAX_BACKENDS_PER_VIP];
 };
@@ -62,7 +70,7 @@ static int read_device(void *unused, int columns, char **row, char **names)
 
 static int read_backend(void *unused, int columns, char **row, char **names)
 {
-    int slot = atoi(row[4]);
+    int slot = atoi(row[5]);
     struct service *service;
 
     if (slot == 0) {
@@ -71,6 +79,7 @@ static int read_backend(void *unused, int columns, char **row, char **names)
         service = &services[service_count++];
         service->key.port = htons(atoi(row[1]));
         service->key.protocol = strcmp(row[2], "udp") ? IPPROTO_TCP : IPPROTO_UDP;
+        service->mode = strcmp(row[3], "awfd") ? LB_MODE_HASH : LB_MODE_AWFD;
         if (parse_ip(row[0], &service->key.address))
             return 1;
     }
@@ -79,7 +88,29 @@ static int read_backend(void *unused, int columns, char **row, char **names)
                     MAX_BACKENDS_PER_VIP);
     service = &services[service_count - 1];
     service->count = slot + 1;
-    return parse_ip(row[3], &service->backends[slot].address);
+    return parse_ip(row[4], &service->backends[slot].address);
+}
+
+static int is_vip(__be32 address)
+{
+    for (int index = 0; index < service_count; index++)
+        if (services[index].key.address == address)
+            return 1;
+    return 0;
+}
+
+static int check_addresses(void)
+{
+    if (!device.ip_address)
+        return fail("device ip_address is not set");
+    if (is_vip(device.ip_address))
+        return fail("the device address is also a VIP");
+    for (int index = 0; index < service_count; index++)
+        for (__u32 slot = 0; slot < services[index].count; slot++)
+            if (is_vip(services[index].backends[slot].address))
+                return fail("backend %s is also a VIP",
+                            inet_ntoa((struct in_addr){ services[index].backends[slot].address }));
+    return 0;
 }
 
 /*
@@ -92,7 +123,7 @@ static int read_db(sqlite3 *db)
         sql(db, "SELECT ip_address, fragment_handling, icmp_pmtu FROM device", read_device) ||
         sql(db, select_backends, read_backend))
         return 1;
-    return device.ip_address ? 0 : fail("device ip_address is not set");
+    return check_addresses();
 }
 
 static int open_map(const char *name)
@@ -163,7 +194,7 @@ static int remove_unreachable_slots(int vip_fd, int backend_fd)
 static int write_service(int vip_fd, int backend_fd, const struct service *service, FILE *out)
 {
     struct backend_key key = { .vip = service->key };
-    struct vip_value vip = { .backend_count = service->count };
+    struct vip_value vip = { .backend_count = service->count, .mode = service->mode };
 
     for (key.slot = 0; key.slot < service->count; key.slot++)
         if (bpf_map_update_elem(backend_fd, &key, &service->backends[key.slot], BPF_ANY))
@@ -172,7 +203,7 @@ static int write_service(int vip_fd, int backend_fd, const struct service *servi
         return -1;
 
     print_vip(out, &service->key);
-    fprintf(out, " ->");
+    fprintf(out, " %s ->", service->mode == LB_MODE_AWFD ? "awfd" : "hash");
     for (__u32 slot = 0; slot < service->count; slot++)
         fprintf(out, " %s", inet_ntoa((struct in_addr){ service->backends[slot].address }));
     fprintf(out, "\n");
@@ -199,6 +230,34 @@ static int write_maps(int vip_fd, int backend_fd, int device_fd, FILE *out)
     return remove_unreachable_slots(vip_fd, backend_fd);
 }
 
+/* VIP_DEVICE holds nothing but VIPs, so any other address on it is an old one. */
+static int remove_old_addresses(void)
+{
+    FILE *ip = popen("ip -force -batch -", "w");
+    struct ifaddrs *list = NULL;
+
+    getifaddrs(&list);
+    for (struct ifaddrs *entry = list; entry; entry = entry->ifa_next) {
+        struct sockaddr_in *address = (struct sockaddr_in *)entry->ifa_addr;
+
+        if (address && address->sin_family == AF_INET && !strcmp(entry->ifa_name, VIP_DEVICE) &&
+            !is_vip(address->sin_addr.s_addr))
+            fprintf(ip, "addr del %s/32 dev " VIP_DEVICE "\n", inet_ntoa(address->sin_addr));
+    }
+    freeifaddrs(list);
+    return pclose(ip) ? fail("cannot remove old VIPs from " VIP_DEVICE) : 0;
+}
+
+static int add_addresses(void)
+{
+    FILE *ip = popen("ip -force -batch -", "w");
+
+    for (int index = 0; index < service_count; index++)
+        fprintf(ip, "addr replace %s/32 dev " VIP_DEVICE "\n",
+                inet_ntoa((struct in_addr){ services[index].key.address }));
+    return pclose(ip) ? fail("cannot add VIPs to " VIP_DEVICE) : 0;
+}
+
 static int log_apply(sqlite3 *db, const char *config)
 {
     char *insert = sqlite3_mprintf("INSERT INTO apply_log (config) SELECT %Q WHERE %Q IS NOT"
@@ -210,13 +269,18 @@ static int log_apply(sqlite3 *db, const char *config)
     return status;
 }
 
-/* The configuration lines are collected in memory, then printed and logged. */
+/*
+ * A VIP's address is added after its maps are written and removed before them, so
+ * traffic only arrives while the maps are ready. The configuration lines are
+ * collected in memory, then printed and logged. Returns 1 if nothing was changed,
+ * 2 if it failed after it began to write.
+ */
 static int apply(sqlite3 *db)
 {
     char *config = NULL;
     size_t size;
     FILE *out;
-    int vip_fd, backend_fd, device_fd, status = 0;
+    int vip_fd, backend_fd, device_fd, status;
 
     if (read_db(db))
         return 1;
@@ -225,15 +289,20 @@ static int apply(sqlite3 *db)
     device_fd = open_map("device_ip_map");
     if (vip_fd < 0 || backend_fd < 0 || device_fd < 0)
         return 1;
+    if (system(create_vip_device))
+        return fail("cannot create " VIP_DEVICE);
+
     out = open_memstream(&config, &size);
-    if (write_maps(vip_fd, backend_fd, device_fd, out))
-        status = fail("cannot write maps: %s", strerror(errno));
+    status = remove_old_addresses() ||
+             (write_maps(vip_fd, backend_fd, device_fd, out) &&
+              fail("cannot write maps: %s", strerror(errno))) ||
+             add_addresses();
     fclose(out);
     fputs(config, stdout);
     if (!status)
         status = log_apply(db, config);
     free(config);
-    return status;
+    return status ? 2 : 0;
 }
 
 /* Runs the SQL files in one transaction; closing the database rolls back a failed load. */
@@ -276,7 +345,9 @@ int main(int argc, char **argv)
         status = fail("cannot open %s: %s", path, sqlite3_errmsg(db));
     } else {
         sqlite3_busy_timeout(db, 5000);
-        status = sql(db, schema, NULL) || (loading ? load(db, argv + 2, argc - 2) : apply(db));
+        status = sql(db, schema, NULL);
+        if (!status)
+            status = loading ? load(db, argv + 2, argc - 2) : apply(db);
     }
     sqlite3_close(db);
     return status;
