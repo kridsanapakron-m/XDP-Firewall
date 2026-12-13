@@ -147,20 +147,21 @@ static void update_vips(int vip_fd, int backend_fd, int awfd_fd)
     __be32 addresses[MAX_BACKENDS_PER_VIP];
     struct vip_key vip, *previous = NULL;
     struct awfd_classes classes, current;
-    struct backend_key key;
     struct vip_value value;
     struct backend backend;
+    __u32 slot, key;
 
     for (; !bpf_map_get_next_key(vip_fd, previous, &vip); previous = &vip) {
         if (bpf_map_lookup_elem(vip_fd, &vip, &value) || value.mode != LB_MODE_AWFD ||
             value.backend_count > MAX_BACKENDS_PER_VIP)
             continue;
-        for (key = (struct backend_key){ .vip = vip }; key.slot < value.backend_count; key.slot++) {
+        for (slot = 0; slot < value.backend_count; slot++) {
+            key = value.index * MAX_BACKENDS_PER_VIP + slot;
             if (bpf_map_lookup_elem(backend_fd, &key, &backend))
                 break;
-            addresses[key.slot] = backend.address;
+            addresses[slot] = backend.address;
         }
-        if (key.slot < value.backend_count)
+        if (slot < value.backend_count)
             continue;
 
         if (!build_vip_classes(addresses, value.backend_count, &classes)) {

@@ -48,9 +48,9 @@ struct {
 } vip_map SEC(".maps");
 
 struct {
-    __uint(type, BPF_MAP_TYPE_HASH);
+    __uint(type, BPF_MAP_TYPE_ARRAY);
     __uint(max_entries, MAX_BACKEND_SLOTS);
-    __type(key, struct backend_key);
+    __type(key, __u32);
     __type(value, struct backend);
 } backend_map SEC(".maps");
 
@@ -202,18 +202,16 @@ static __always_inline __u32 awfd(const struct flow_key *flow, const struct vip_
 
 static __always_inline __be32 select_backend(const struct flow_key *flow, struct lb_stats *stats)
 {
-    struct backend_key key = {
-        .vip = {
-            .address = flow->destination_address,
-            .port = flow->destination_port,
-            .protocol = flow->protocol,
-        },
+    struct vip_key key = {
+        .address = flow->destination_address,
+        .port = flow->destination_port,
+        .protocol = flow->protocol,
     };
     struct vip_value *vip;
     struct backend *backend;
-    __u32 backend_count;
+    __u32 backend_count, slot;
 
-    vip = bpf_map_lookup_elem(&vip_map, &key.vip);
+    vip = bpf_map_lookup_elem(&vip_map, &key);
     if (!vip)
         return 0;
     backend_count = vip->backend_count;
@@ -227,12 +225,13 @@ static __always_inline __be32 select_backend(const struct flow_key *flow, struct
     }
 
     if (vip->mode == LB_MODE_AWFD)
-        key.slot = awfd(flow, &key.vip, backend_count, stats);
+        slot = awfd(flow, &key, backend_count, stats);
     else
-        key.slot = find_backend(flow, backend_count);
+        slot = find_backend(flow, backend_count);
 
-    backend = bpf_map_lookup_elem(&backend_map, &key);
-    if (!backend)
+    slot += vip->index * MAX_BACKENDS_PER_VIP;
+    backend = bpf_map_lookup_elem(&backend_map, &slot);
+    if (!backend || !backend->address)
         return 0;
 
     if (bpf_map_update_elem(&conn_map, flow, backend, BPF_NOEXIST)) {

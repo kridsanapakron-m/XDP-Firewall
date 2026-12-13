@@ -38,6 +38,7 @@ struct service {
     struct vip_key key;
     __u32 mode;
     __u32 count;
+    __u32 index; /* see struct vip_value */
     struct backend backends[MAX_BACKENDS_PER_VIP];
 };
 
@@ -126,15 +127,21 @@ static int read_db(sqlite3 *db)
     return check_addresses();
 }
 
-static int open_map(const char *name)
+/* Refuses maps pinned by an xdp_lb.o built with other key or value types. */
+static int open_map(const char *name, __u32 key_size, __u32 value_size)
 {
+    struct bpf_map_info info = {};
+    __u32 info_size = sizeof(info);
     char path[256];
     int fd;
 
     snprintf(path, sizeof(path), "%s/%s", map_dir, name);
     fd = bpf_obj_get(path);
     if (fd < 0)
-        fprintf(stderr, "cannot open %s: %s\n", path, strerror(errno));
+        return -fail("cannot open %s: %s", path, strerror(errno));
+    if (bpf_map_get_info_by_fd(fd, &info, &info_size) || info.key_size != key_size ||
+        info.value_size != value_size)
+        return -fail("%s does not match this build; load the new xdp_lb.o", path);
     return fd;
 }
 
@@ -172,33 +179,41 @@ static int remove_stale_vips(int vip_fd)
     return 0;
 }
 
-/* Deletes the slots no packet can reach: their VIP is gone or counts fewer slots. */
-static int remove_unreachable_slots(int vip_fd, int backend_fd)
+/* A VIP already in vip_map keeps its index; a new VIP takes the lowest free one. */
+static void assign_indexes(int vip_fd)
 {
-    static struct backend_key unreachable[MAX_BACKEND_SLOTS];
-    struct backend_key key, *previous = NULL;
+    char used[MAX_VIPS] = {};
     struct vip_value vip;
-    int count = 0;
+    __u32 free_index = 0;
 
-    while (!bpf_map_get_next_key(backend_fd, previous, &key)) {
-        if (bpf_map_lookup_elem(vip_fd, &key.vip, &vip) || key.slot >= vip.backend_count)
-            unreachable[count++] = key;
-        previous = &key;
+    for (int index = 0; index < service_count; index++) {
+        struct service *service = &services[index];
+
+        service->index = MAX_VIPS;
+        if (!bpf_map_lookup_elem(vip_fd, &service->key, &vip) && vip.index < MAX_VIPS &&
+            !used[vip.index])
+            used[service->index = vip.index] = 1;
     }
-    while (count--)
-        if (bpf_map_delete_elem(backend_fd, &unreachable[count]))
-            return -1;
-    return 0;
+    for (int index = 0; index < service_count; index++) {
+        if (services[index].index < MAX_VIPS)
+            continue;
+        while (used[free_index])
+            free_index++;
+        used[services[index].index = free_index] = 1;
+    }
 }
 
 static int write_service(int vip_fd, int backend_fd, const struct service *service, FILE *out)
 {
-    struct backend_key key = { .vip = service->key };
-    struct vip_value vip = { .backend_count = service->count, .mode = service->mode };
+    struct vip_value vip = { .backend_count = service->count, .mode = service->mode,
+                             .index = service->index };
 
-    for (key.slot = 0; key.slot < service->count; key.slot++)
-        if (bpf_map_update_elem(backend_fd, &key, &service->backends[key.slot], BPF_ANY))
+    for (__u32 slot = 0; slot < service->count; slot++) {
+        __u32 key = service->index * MAX_BACKENDS_PER_VIP + slot;
+
+        if (bpf_map_update_elem(backend_fd, &key, &service->backends[slot], BPF_ANY))
             return -1;
+    }
     if (bpf_map_update_elem(vip_fd, &service->key, &vip, BPF_ANY))
         return -1;
 
@@ -211,14 +226,14 @@ static int write_service(int vip_fd, int backend_fd, const struct service *servi
 }
 
 /*
- * Updates in place instead of flushing, so live traffic never misses a VIP:
- * a VIP's slots are written before its count, and a slot is deleted only
- * after no count reaches it.
+ * Updates in place instead of flushing, so live traffic never misses a VIP: a
+ * VIP's slots are written before its vip_map entry. Slots past a VIP's count are
+ * never read, so they are left as they are.
  */
 static int write_maps(int vip_fd, int backend_fd, int device_fd, FILE *out)
 {
-    if (remove_stale_vips(vip_fd) || remove_unreachable_slots(vip_fd, backend_fd) ||
-        bpf_map_update_elem(device_fd, &(__u32){0}, &device, BPF_ANY))
+    assign_indexes(vip_fd);
+    if (remove_stale_vips(vip_fd) || bpf_map_update_elem(device_fd, &(__u32){0}, &device, BPF_ANY))
         return -1;
     fprintf(out, "device %s fragment_handling=%u icmp_pmtu=%u\n",
            inet_ntoa((struct in_addr){ device.ip_address }),
@@ -227,7 +242,7 @@ static int write_maps(int vip_fd, int backend_fd, int device_fd, FILE *out)
     for (int index = 0; index < service_count; index++)
         if (write_service(vip_fd, backend_fd, &services[index], out))
             return -1;
-    return remove_unreachable_slots(vip_fd, backend_fd);
+    return 0;
 }
 
 /* VIP_DEVICE holds nothing but VIPs, so any other address on it is an old one. */
@@ -284,9 +299,9 @@ static int apply(sqlite3 *db)
 
     if (read_db(db))
         return 1;
-    vip_fd = open_map("vip_map");
-    backend_fd = open_map("backend_map");
-    device_fd = open_map("device_ip_map");
+    vip_fd = open_map("vip_map", sizeof(struct vip_key), sizeof(struct vip_value));
+    backend_fd = open_map("backend_map", sizeof(__u32), sizeof(struct backend));
+    device_fd = open_map("device_ip_map", sizeof(__u32), sizeof(struct device_config));
     if (vip_fd < 0 || backend_fd < 0 || device_fd < 0)
         return 1;
     if (system(create_vip_device))

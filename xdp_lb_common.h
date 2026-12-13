@@ -27,13 +27,11 @@ enum lb_mode {
 
 struct vip_value {
     __u32 backend_count;
-    __u32 mode; /* enum lb_mode */
+    __u32 mode;  /* enum lb_mode */
+    __u32 index; /* backend_map holds the VIP's slots from index * MAX_BACKENDS_PER_VIP on */
 };
 
-struct backend_key {
-    struct vip_key vip;
-    __u32 slot;
-};
+/* backend_map is an array: slot s of a VIP is entry index * MAX_BACKENDS_PER_VIP + s. */
 
 struct backend {
     __be32 address;
