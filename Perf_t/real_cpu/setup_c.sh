@@ -1,12 +1,10 @@
 #!/bin/bash
-# C (backend): the whole machine becomes one backend. nginx uses every core, the kernel
-# removes the IPIP header, and xdp_lb_agent reports the CPU of the whole machine. Run on C as root.
+# Run once on C as root: the whole machine is one backend. nginx uses every core, the kernel
+# removes the IPIP header, and xdp_lb_agent reports the CPU of the whole machine.
 set -eu
-source "$(dirname "$0")/../env.sh"
+source $(dirname $0)/../env.sh
 make -C $REPO xdp_lb_agent
 
-# The kernel's ipip module unwraps packets sent to C's own address (xdp_lb_deencap would
-# also unwrap the traffic of the netns backends of the old suite).
 modprobe ipip
 ip link set tunl0 up
 ip addr replace $VIP/32 dev lo
@@ -16,6 +14,7 @@ sysctl -qw net.ipv4.conf.all.arp_ignore=1 net.ipv4.conf.all.arp_announce=2    # 
 cat > /etc/nginx/real_cpu.conf <<NGINX
 worker_processes auto;
 pid /run/real_cpu-nginx.pid;
+error_log /var/log/real_cpu-nginx.err;
 events { worker_connections 8192; }
 http {
     access_log off;
