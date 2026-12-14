@@ -10,8 +10,10 @@
 
 /*
  * Answers AWFD probes with the utilization U and capacity C of one backend,
- * read from the cgroup v2 directory its server runs in (the paper's DIPs report
- * load and processing time instead, Section IV-B). Runs in the backend's netns:
+ * read from a cgroup v2 directory (the paper's DIPs report load and processing
+ * time instead, Section IV-B). The cgroup is either the whole machine:
+ *   xdp_lb_agent 192.168.100.30 /sys/fs/cgroup
+ * or the cgroup the server runs in, here inside the backend's netns:
  *   nsenter --net=/var/run/netns/server_1 -- xdp_lb_agent 192.168.201.2 /sys/fs/cgroup/backend1
  * ip netns exec would remount /sys and hide /sys/fs/cgroup.
  */
@@ -36,14 +38,35 @@ static int scan_cgroup(const char *name, const char *format, ...)
     return count;
 }
 
-/* C in CPUs x1000 from cpu.max ("quota period"); "max" means every online CPU. */
+/* CPUs in cpuset.cpus.effective, a list such as "0-3,6"; 0 if the file is missing. */
+static __u32 count_cpuset(void)
+{
+    char list[1024];
+    unsigned int first, last;
+    __u32 count = 0;
+
+    if (scan_cgroup("cpuset.cpus.effective", "%1023s", list) != 1)
+        return 0;
+    for (char *range = strtok(list, ","); range; range = strtok(NULL, ","))
+        count += sscanf(range, "%u-%u", &first, &last) == 2 ? last - first + 1 : 1;
+    return count;
+}
+
+/*
+ * C in CPUs x1000: the CPUs of the cpuset (every online CPU without one), lowered
+ * to the cpu.max quota ("quota period") if that is smaller. The root cgroup has
+ * no cpu.max, and "max" means no quota.
+ */
 static __u32 read_capacity_milli(void)
 {
     unsigned long long quota, period;
+    __u32 cpus = count_cpuset(), capacity;
 
-    if (scan_cgroup("cpu.max", "%llu %llu", &quota, &period) == 2 && period)
-        return quota * AWFD_MILLI / period;
-    return sysconf(_SC_NPROCESSORS_ONLN) * AWFD_MILLI;
+    capacity = (cpus ? cpus : sysconf(_SC_NPROCESSORS_ONLN)) * AWFD_MILLI;
+    if (scan_cgroup("cpu.max", "%llu %llu", &quota, &period) == 2 && period &&
+        quota * AWFD_MILLI / period < capacity)
+        capacity = quota * AWFD_MILLI / period;
+    return capacity;
 }
 
 static unsigned long long now_usec(void)
@@ -75,9 +98,8 @@ int main(int argc, char **argv)
         return 1;
     }
     cgroup_dir = argv[2];
-    if (scan_cgroup("cpu.stat", "usage_usec %llu", &last_usage_usec) != 1 ||
-        scan_cgroup("cpu.max", "%*s") != 0) {
-        fprintf(stderr, "%s needs cpu.stat and cpu.max (cpu controller enabled)\n", cgroup_dir);
+    if (scan_cgroup("cpu.stat", "usage_usec %llu", &last_usage_usec) != 1) {
+        fprintf(stderr, "cannot read %s/cpu.stat\n", cgroup_dir);
         return 1;
     }
 

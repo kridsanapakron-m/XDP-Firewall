@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
 
 #include "xdp_lb_common.h"
 
@@ -216,6 +218,8 @@ static int write_service(int vip_fd, int backend_fd, const struct service *servi
     }
     if (bpf_map_update_elem(vip_fd, &service->key, &vip, BPF_ANY))
         return -1;
+    if (!out)
+        return 0;
 
     print_vip(out, &service->key);
     fprintf(out, " %s ->", service->mode == LB_MODE_AWFD ? "awfd" : "hash");
@@ -320,6 +324,47 @@ static int apply(sqlite3 *db)
     return status ? 2 : 0;
 }
 
+/* Leaves out TCP backends that refused connections for limit seconds, unless none is left. */
+static int watch(sqlite3 *db, int limit)
+{
+    static const struct timeval timeout = { .tv_usec = 500000 };
+    static time_t seen[MAX_VIPS][MAX_BACKENDS_PER_VIP];
+    int vip_fd = open_map("vip_map", sizeof(struct vip_key), sizeof(struct vip_value));
+    int backend_fd = open_map("backend_map", sizeof(__u32), sizeof(struct backend));
+    struct vip_value vip;
+
+    for (; vip_fd >= 0 && backend_fd >= 0 && !read_db(db); service_count = 0, sleep(1)) {
+        for (int index = 0; index < service_count; index++) {
+            struct service *service = &services[index];
+            __u32 alive = 0;
+
+            for (__u32 slot = 0; slot < service->count; slot++) {
+                struct sockaddr_in to = { .sin_family = AF_INET, .sin_port = service->key.port,
+                                          .sin_addr = { service->backends[slot].address } };
+                int sock = socket(AF_INET, SOCK_STREAM, 0);
+
+                setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
+                if (service->key.protocol == IPPROTO_UDP || !connect(sock, (void *)&to, sizeof(to)))
+                    seen[index][slot] = time(NULL);
+                close(sock);
+                if (time(NULL) - seen[index][slot] < limit)
+                    service->backends[alive++] = service->backends[slot];
+            }
+            if (alive)
+                service->count = alive;
+            if (bpf_map_lookup_elem(vip_fd, &service->key, &vip))
+                continue;
+            service->index = vip.index;
+            if (write_service(vip_fd, backend_fd, service,
+                              vip.backend_count == service->count ? NULL : stdout))
+                return fail("cannot write maps: %s", strerror(errno));
+        }
+        fflush(stdout);
+        sql(db, "COMMIT", NULL);
+    }
+    return 1;
+}
+
 /* Runs the SQL files in one transaction; closing the database rolls back a failed load. */
 static int load(sqlite3 *db, char **paths, int count)
 {
@@ -346,11 +391,12 @@ int main(int argc, char **argv)
 {
     const char *path = getenv("XDP_LB_DB");
     int loading = argc > 2 && !strcmp(argv[1], "load");
+    int watching = argc == 3 && !strcmp(argv[1], "watch") && atoi(argv[2]) > 0;
     sqlite3 *db;
     int status;
 
-    if (!loading && (argc != 2 || strcmp(argv[1], "apply")))
-        return fail("usage: xdp_lb_userspace load FILE.sql... | apply\n"
+    if (!loading && !watching && (argc != 2 || strcmp(argv[1], "apply")))
+        return fail("usage: xdp_lb_userspace load FILE.sql... | apply | watch SECONDS\n"
                     "database: $XDP_LB_DB, default %s", db_path);
     if (!path) {
         mkdir(db_dir, 0755);
@@ -362,7 +408,8 @@ int main(int argc, char **argv)
         sqlite3_busy_timeout(db, 5000);
         status = sql(db, schema, NULL);
         if (!status)
-            status = loading ? load(db, argv + 2, argc - 2) : apply(db);
+            status = loading ? load(db, argv + 2, argc - 2) :
+                     watching ? watch(db, atoi(argv[2])) : apply(db);
     }
     sqlite3_close(db);
     return status;
