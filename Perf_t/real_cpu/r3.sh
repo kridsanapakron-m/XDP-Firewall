@@ -3,7 +3,7 @@
 set -eu
 HERE=$(dirname $0)
 source $HERE/../env.sh
-OUT=$HERE/../results/real_cpu/$(date +%F)/r3; mkdir -p $OUT
+OUT=$HERE/../results/real_cpu/$DAY/r3; mkdir -p $OUT
 
 echo "C has $(ssh $C nproc) CPUs" | tee $OUT/nproc.txt
 python3 $HERE/probe.py 10 $C_IP | tee $OUT/probe.txt

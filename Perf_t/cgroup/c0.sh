@@ -3,7 +3,7 @@
 # The other tests load the backends at a % of this. Run on A, about 7 minutes.
 set -eu
 source $(dirname $0)/lib.sh
-OUT=$RESULTS/$(date +%F)/c0; mkdir -p $OUT
+OUT=$RESULTS/$DAY/c0; mkdir -p $OUT
 REPS=3
 TIME=30
 

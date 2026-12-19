@@ -39,7 +39,7 @@ def wrk2(path):
     text = read(path)
     ms = {"us": 0.001, "ms": 1, "s": 1000, "m": 60000}
     latency = {}
-    for p, value, unit in re.findall(r"^\s*([\d.]+)%\s+([\d.]+)(us|ms|s|m)$", text, re.M):
+    for p, value, unit in re.findall(r"^\s*([\d.]+)%\s+([\d.]+)(us|ms|s|m) *$", text, re.M):
         latency.setdefault(float(p), float(value) * ms[unit])
     rps = re.search(r"Requests/sec:\s+([\d.]+)", text)
     took = re.search(r"requests in ([\d.]+)(s|m)", text)
@@ -104,16 +104,16 @@ def timeline(d, step=5):
         inside = [s for s in samples if t0 <= s[0] <= t0 + step]
         if len(inside) < 2:
             continue
+        now = lambda t: t0 <= t < t0 + step
+        if not any(now(t) for t, ms, code in users):
+            continue  # the run is over
         (ta, first), (tb, last) = inside[0], inside[-1]
         served = [last[b][0] - first[b][0] for b in range(3)]
-        if sum(served) < 100:
-            continue  # no load: each reading of the counters is itself one request per backend
-        now = lambda t: t0 <= t < t0 + step
         ok = [ms for t, ms, code in users if now(t) and code == "200"]
         w = [[x for t, b, x in weights if now(t) and b == k] for k in (1, 2, 3)]
         result.append({
             "t": t0,
-            "share": [100 * s / sum(served) for s in served],
+            "share": [100 * s / max(sum(served), 1) for s in served],
             "cpu3": 100 * (last[2][1] - first[2][1]) / 1e6 / (tb - ta),
             "w": [statistics.mean(x) for x in w] if all(w) else None,
             "p90": percentile(ok, 90),
@@ -137,12 +137,11 @@ def print_timeline(d):
 def phases(d):
     """Backend 3's share and new users' p90 in the second half of before, during and after the event."""
     start = events(d)[0][0]
-    begin, end = [round(t - start) for t, _ in events(d)[1:]]
-    length = end - begin
+    length = round(events(d)[1][0] - start)  # TIME of the test: before, during and after are this long
     windows = timeline(d)
     users = [(float(f[0]) - start, float(f[1]) * 1000) for f in rows(f"{d}/users.txt")]
     result = []
-    for stop in (begin, end, end + length):
+    for stop in (length, 2 * length, 3 * length):
         inside = lambda t: stop - length / 2 <= t < stop
         share = [r["share"][2] for r in windows if inside(r["t"])]
         result.append((statistics.mean(share) if share else NAN, percentile([ms for t, ms in users if inside(t)], 90)))

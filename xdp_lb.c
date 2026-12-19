@@ -3,6 +3,7 @@
 #include <linux/if_ether.h>
 #include <linux/in.h>
 #include <linux/ip.h>
+#include <linux/tcp.h>
 #include <bpf/bpf_endian.h>
 #include <bpf/bpf_helpers.h>
 
@@ -200,7 +201,15 @@ static __always_inline __u32 awfd(const struct flow_key *flow, const struct vip_
     return slot;
 }
 
-static __always_inline __be32 select_backend(const struct flow_key *flow, struct lb_stats *stats)
+static __always_inline int is_tcp_syn(const struct iphdr *ipv4, void *data_end)
+{
+    struct tcphdr *tcp = (void *)ipv4 + ipv4->ihl * 4;
+
+    return ipv4->protocol == IPPROTO_TCP && (void *)(tcp + 1) <= data_end && tcp->syn && !tcp->ack;
+}
+
+static __always_inline __be32 select_backend(const struct flow_key *flow, int syn,
+                                             struct lb_stats *stats)
 {
     struct vip_key key = {
         .address = flow->destination_address,
@@ -218,7 +227,7 @@ static __always_inline __be32 select_backend(const struct flow_key *flow, struct
     if (backend_count == 0 || backend_count > MAX_BACKENDS_PER_VIP)
         return 0;
 
-    backend = bpf_map_lookup_elem(&conn_map, flow);
+    backend = syn ? NULL : bpf_map_lookup_elem(&conn_map, flow);
     if (backend) {
         stats->conn_hit++;
         return backend->address;
@@ -234,7 +243,7 @@ static __always_inline __be32 select_backend(const struct flow_key *flow, struct
     if (!backend || !backend->address)
         return 0;
 
-    if (bpf_map_update_elem(&conn_map, flow, backend, BPF_NOEXIST)) {
+    if (bpf_map_update_elem(&conn_map, flow, backend, syn ? BPF_ANY : BPF_NOEXIST)) {
         struct backend *first = bpf_map_lookup_elem(&conn_map, flow);
 
         stats->conn_race++;
@@ -437,7 +446,8 @@ static __always_inline int load_balance(struct xdp_md *ctx, struct lb_stats *sta
     if (kind != PACKET_Normal && !device->fragment_handling_enabled)
         return XDP_PASS;
 
-    backend_address = kind == PACKET_LATER_FRAGMENT ? 0 : select_backend(&flow, stats);
+    backend_address = kind == PACKET_LATER_FRAGMENT ? 0 :
+        select_backend(&flow, is_tcp_syn(ipv4, (void *)(long)ctx->data_end), stats);
     if (kind != PACKET_Normal)
         backend_address = frag_handle(ipv4, kind, backend_address, stats);
     if (!backend_address)

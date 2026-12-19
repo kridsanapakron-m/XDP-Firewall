@@ -12,5 +12,13 @@ C_IP=192.168.100.30
 C_IFACE=eno1
 
 VIP=192.168.100.100
-PORT=8080
+PORT=${PORT:-8080}
 REPO=/root/XDP-Firewall
+
+# Results go to results/<suite>/$DAY; set DAY to add to an earlier day
+DAY=${DAY:-$(date +%F)}
+
+# give up on a machine that stops answering, instead of waiting forever
+ssh() {
+    command ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=10 "$@"
+}

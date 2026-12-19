@@ -3,7 +3,7 @@
 # Does work move to backends 1 and 2, and do users notice? Run on A after c0, about 4 minutes.
 set -eu
 source $(dirname $0)/lib.sh
-OUT=$RESULTS/$(date +%F)/c4
+OUT=$RESULTS/$DAY/c4
 REPS=3
 TIME=20
 capacity=$(c0 1-1-1)
@@ -16,6 +16,7 @@ for rep in $(seq $REPS); do
     dir=$OUT/r$rep; mkdir -p $dir
     echo "variant=xdp-awfd rate=$rate capacity=$capacity" > $dir/info.txt
 
+    new_round
     record $((3 * TIME)) $dir
     wrk2 -t 4 -c 128 -d $((3 * TIME))s -R $rate --latency $URL > $dir/wrk2.txt &
     event $dir start

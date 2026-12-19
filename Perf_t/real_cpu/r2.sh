@@ -4,13 +4,14 @@
 set -eu
 HERE=$(dirname $0)
 source $HERE/../env.sh
-OUT=$HERE/../results/real_cpu/$(date +%F)/r2; mkdir -p $OUT
+OUT=$HERE/../results/real_cpu/$DAY/r2; mkdir -p $OUT
 URL=http://$VIP:$PORT/ok
 MAX=$(awk '/^Requests\/sec/ {printf "%d", $2}' $OUT/../r1/max.txt)
 REPS=3
 TIME=20
 
 for rep in $(seq $REPS); do
+    ssh $B $REPO/Perf_t/check_b.sh
     name=$OUT/r$rep
     ssh $B timeout $((3 * TIME + 2)) tail -n 0 -f /var/log/xdp_lb_awfd.log |
         while read -r line; do echo "$(date +%s.%N) $line"; done > $name-awfd.txt &

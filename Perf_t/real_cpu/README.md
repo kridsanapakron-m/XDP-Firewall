@@ -13,8 +13,10 @@ A (client) ──► B (xdp_lb + xdp_lb_awfd) ──IPIP──► C ทั้ง
 รันด้วย root ตามลำดับ ค่า IP และชื่อการ์ดอยู่ใน `../env.sh`
 
 1. C: `./setup_c.sh` ใส่ VIP ที่ `lo` ให้ kernel ถอด IPIP เปิด nginx และ agent แบบทั้งเครื่อง
-2. B: `./setup_b.sh` โหลด xdp_lb ใหม่ ตั้ง VIP แบบ awfd ไปที่ C และเปิด `xdp_lb_awfd -v` ที่เขียน log ทุกรอบลง `/var/log/xdp_lb_awfd.log`
+2. B: `../attach_b.sh` ติด xdp_lb ที่การ์ด (ครั้งเดียวสำหรับทั้งสองชุด) แล้ว `./setup_b.sh` ตั้ง VIP แบบ awfd ไปที่ C และเปิด `xdp_lb_awfd -v` ที่เขียน log ทุกรอบลง `/var/log/xdp_lb_awfd.log`
 3. A: `./setup_a.sh` ตั้ง route ไป VIP และตรวจว่า ssh ไป B กับ C ได้
+
+หรือรัน `../run_all.sh` บน A ซึ่งเตรียมเครื่องและรันทั้งสองชุดต่อกันเอง
 
 `setup_c.sh` ตั้ง `arp_ignore=1` ให้ B เป็นเครื่องเดียวที่ตอบ ARP ของ VIP ไม่อย่างนั้น client อาจส่งตรงไป C
 

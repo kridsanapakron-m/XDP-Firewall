@@ -15,15 +15,21 @@ set_quota() {
     done
 }
 
-# use_lb VARIANT [W1 W2 W3]
+# use_lb VARIANT [W1 W2 W3]; LB_ENV holds settings for lb.sh, such as PROTO=udp
 use_lb() {
-    ssh $B $REPO/Perf_t/cgroup/lb.sh "$@"
+    ssh $B ${LB_ENV:-} $REPO/Perf_t/cgroup/lb.sh "$@"
     # nft and iptables NAT the replies too, so they have to go back through B
     case $1 in
         nft-rr | ipt-rr) ssh $C ip route replace $A_IP/32 via $B_IP ;;
         *)               ssh $C ip route del $A_IP/32 via $B_IP 2>/dev/null || true ;;
     esac
     sleep 3
+}
+
+# stop the test if something is wrong on B, else forget the connections of the round before
+new_round() {
+    ssh $B $REPO/Perf_t/check_b.sh 192.168.201.2 192.168.202.2 192.168.203.2
+    ssh $B $REPO/Perf_t/cgroup/clear_conn_map.sh
 }
 
 # c0 SCENARIO: the req/s that c0.sh measured
@@ -41,8 +47,9 @@ event() {
 
 # record SECONDS DIR: backend counters every second, the awfd log, and a new user every 0.1 s
 record() {
+    : > $2/events.txt
     ssh $C "for s in \$(seq $(($1 + 3))); do $REPO/Perf_t/cgroup/backends.sh; sleep 1; done" | stamp > $2/backends.txt &
-    ssh $B timeout $(($1 + 3)) tail -n 0 -f /var/log/xdp_lb_awfd.log | stamp > $2/awfd.txt &
+    ssh $B timeout $(($1 + 3)) tail -n 0 -f /var/log/xdp_lb_awfd.log 2> /dev/null | stamp > $2/awfd.txt &    # empty unless xdp-awfd
     local end=$((SECONDS + $1))
     while [ $SECONDS -lt $end ]; do
         curl -s -o /dev/null -m 5 -w "$(date +%s.%N) %{time_total} %{http_code}\n" $URL || true

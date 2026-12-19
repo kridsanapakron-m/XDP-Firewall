@@ -4,7 +4,7 @@
 set -eu
 HERE=$(dirname $0)
 source $HERE/../env.sh
-OUT=$HERE/../results/real_cpu/$(date +%F)/r1; mkdir -p $OUT
+OUT=$HERE/../results/real_cpu/$DAY/r1; mkdir -p $OUT
 URL=http://$VIP:$PORT/ok
 REPS=3
 TIME=40
@@ -15,6 +15,7 @@ echo "C serves at most $MAX req/s"
 
 for rep in $(seq $REPS); do
     for pct in 0 25 50 75 100; do
+        ssh $B $REPO/Perf_t/check_b.sh
         name=$OUT/$pct-r$rep
         wrk2 -t 4 -c 128 -d ${TIME}s -R $((MAX * pct / 100 + 1)) --latency $URL > $name-wrk2.txt &
         sleep $((TIME / 4))

@@ -3,7 +3,7 @@
 # Each backend gets no load, full load, then half load, straight from A. About 2 minutes.
 set -eu
 source $(dirname $0)/lib.sh
-OUT=$RESULTS/$(date +%F)/c3; mkdir -p $OUT
+OUT=$RESULTS/$DAY/c3; mkdir -p $OUT
 QUOTA="40 20 10"
 
 echo "quota=${QUOTA// /,}" > $OUT/info.txt

@@ -3,6 +3,7 @@
 # removes the IPIP header, and xdp_lb_agent reports the CPU of the whole machine.
 set -eu
 source $(dirname $0)/../env.sh
+type nginx mpstat > /dev/null
 make -C $REPO xdp_lb_agent
 
 modprobe ipip

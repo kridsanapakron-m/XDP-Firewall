@@ -1,16 +1,9 @@
 #!/bin/bash
-# Run once on B (load balancer) as root. xdp_lb stays attached for every variant;
-# lb.sh only gives it the VIP or not, so the X540 resets just once.
+# Run once on B (load balancer) as root, after ../attach_b.sh. xdp_lb stays attached for every
+# variant; lb.sh only gives it the VIP or not.
 set -eu
 HERE=$(realpath $(dirname $0))
 source $HERE/../env.sh
-cd $REPO
-make xdp_lb.o xdp_lb_userspace xdp_lb_awfd
-
-rm -rf /sys/fs/bpf/xdp_lb_test
-mkdir -p /sys/fs/bpf/xdp_lb_test/maps
-bpftool prog load xdp_lb.o /sys/fs/bpf/xdp_lb_test/prog type xdp pinmaps /sys/fs/bpf/xdp_lb_test/maps
-bpftool net attach xdpdrv pinned /sys/fs/bpf/xdp_lb_test/prog dev $B_IFACE overwrite
 
 ip addr replace $VIP/32 dev lo    # IPVS and the proxies need the VIP as a local address
 ip route replace 192.168.200.0/22 via $C_IP dev $B_IFACE
